@@ -30,4 +30,4 @@ NOVA AI is an independent project, not an official product of any model provider
 
 ## Português
 
-Assistente pessoal de inteligência artificial para Android, com inferência local e opção de utilização online. A publicação do código e das instruções de instalação aguarda revisão de segurança e licenciamento. Sugestões são bem-vindas através das Issues.
+Assistente pessoal de inteligência artificial para Android, com inferência local e opção de utilização online. O código-fonte auditado da versão 1.1.3 está disponível sob GPL v3. A compilação Android não foi repetida nesta auditoria; não são disponibilizadas APKs nem modelos neste repositório. Sugestões são bem-vindas através das Issues.
