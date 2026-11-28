@@ -1,0 +1,33 @@
+name: Offline NOVA candidate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    env:
+      NOVA_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check inline JavaScript syntax without network
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path('index.html').read_text(encoding='utf-8')
+          assert html.count('<script>') == 1 and html.count('</script>') == 1
+          js = html.split('<script>', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/nova-v42-inline-check.js').write_text(js, encoding='utf-8')
+          PY
+          node --check /tmp/nova-v42-inline-check.js
+          node --check evaluations/browser_smoke.cjs
+      - run: mkdir -p reports && python evaluations/run_tests.py
+      - run: python evaluations/test_installed_smoke.py
+      - run: python evaluations/engine.py --revision "$GITHUB_SHA" --output reports/ci-evaluation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-evidence
+          path: reports/*.json

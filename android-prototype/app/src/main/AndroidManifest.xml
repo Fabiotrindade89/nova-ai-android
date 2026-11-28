@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only INTERNET: no filesystem, camera, location, contacts or notification permissions. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:name="com.chaquo.python.android.PyApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="NOVA AI"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/nova_network_security"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="pt.novaai.oppo.prototype.MainActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true"
+            android:enableOnBackInvokedCallback="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

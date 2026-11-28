@@ -1,0 +1,28 @@
+{
+  "kind": "installed_smoke_regression",
+  "git_metadata": false,
+  "exit_code": 0,
+  "git_fatal_error": false,
+  "source": {
+    "revision": "oppo-installed-copy",
+    "code_digest": "131b8c48f934fcc6d77b9182136ccb97d55dc461e933b708d3e0861732e1dbc8"
+  },
+  "model_status": "not_run",
+  "costs": {
+    "local_run_usd": 0,
+    "live_provider_calls": 0,
+    "estimated_live_inference_usd": 0
+  },
+  "installed_regression": {
+    "kind": "offline_regression",
+    "tests_run": 161,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "passed": 161,
+    "external_network": "blocked",
+    "provider_calls": 0,
+    "actual_cost_usd": 0
+  },
+  "deterministic_passed": 18
+}

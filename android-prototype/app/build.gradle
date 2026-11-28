@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'pt.novaai.oppo.prototype'
+    compileSdk 35
+    ndkVersion "27.2.12479018"
+
+    defaultConfig {
+        applicationId 'pt.novaai.oppo.stable'
+        minSdk 26
+        targetSdk 35
+        versionCode 22
+        versionName '1.1.3'
+        externalNativeBuild { cmake { targets 'nova_local'; arguments '-DANDROID_STL=c++_shared' } }
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    externalNativeBuild { cmake { path file('../CMakeLists.txt'); version '3.22.1' } }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+        easyuiQa {
+            initWith release
+            applicationIdSuffix '.easyuiqa'
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.14'
+        pip {
+            install 'pypdf==6.21.4'
+        }
+    }
+}

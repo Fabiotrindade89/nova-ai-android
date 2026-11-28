@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checks": [
+    "startup_and_state",
+    "explicit_memory",
+    "chunked_upload",
+    "lab_static_audit",
+    "learning_panel",
+    "safe_markdown"
+  ],
+  "page_errors": [],
+  "viewport": {
+    "width": 412,
+    "height": 915
+  },
+  "provider_calls": 0,
+  "external_requests": "blocked",
+  "synthetic_data": true
+}

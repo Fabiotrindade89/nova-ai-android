@@ -1,0 +1,100 @@
+test_boolean_usage_tokens_are_not_treated_as_one (test_reliability.ReliabilityTests.test_boolean_usage_tokens_are_not_treated_as_one) ... FAIL
+test_expired_upload_is_cancelled_without_recursion (test_reliability.ReliabilityTests.test_expired_upload_is_cancelled_without_recursion) ... ok
+test_launcher_uses_selected_port (test_reliability.ReliabilityTests.test_launcher_uses_selected_port) ... FAIL
+test_malformed_sources_do_not_break_search (test_reliability.ReliabilityTests.test_malformed_sources_do_not_break_search) ... ERROR
+test_naive_legacy_learning_dates_are_handled (test_reliability.ReliabilityTests.test_naive_legacy_learning_dates_are_handled) ... ERROR
+test_news_request_stops_when_search_unavailable (test_reliability.ReliabilityTests.test_news_request_stops_when_search_unavailable) ... ERROR
+test_offline_mode_blocks_provider_before_reading_key (test_reliability.ReliabilityTests.test_offline_mode_blocks_provider_before_reading_key) ... ERROR
+test_query_removes_plural_news_prefix (test_reliability.ReliabilityTests.test_query_removes_plural_news_prefix) ... ok
+
+======================================================================
+ERROR: test_malformed_sources_do_not_break_search (test_reliability.ReliabilityTests.test_malformed_sources_do_not_break_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 27, in test_malformed_sources_do_not_break_search
+    self.assertEqual(server.clean_sources([None, {'url': 'https://['}, {'url': 'https://example.com:bad'}, {'url': 'https://example.com/\nBAD'}]), [])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/nova-ai-oppo-private/server.py", line 353, in clean_sources
+    url=str(item.get('url','')).strip()
+            ^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+ERROR: test_naive_legacy_learning_dates_are_handled (test_reliability.ReliabilityTests.test_naive_legacy_learning_dates_are_handled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 49, in test_naive_legacy_learning_dates_are_handled
+    self.assertEqual(server.learn_cycle()['updated'], [])
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/nova-ai-oppo-private/server.py", line 501, in learn_cycle
+    age=current-datetime.fromisoformat(item['last_run'])
+        ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: can't subtract offset-naive and offset-aware datetimes
+
+======================================================================
+ERROR: test_news_request_stops_when_search_unavailable (test_reliability.ReliabilityTests.test_news_request_stops_when_search_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 15, in test_news_request_stops_when_search_unavailable
+    self.assertFalse(server.generate('Novidades Qwen', True, 'principal')['research_ok'])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/nova-ai-oppo-private/server.py", line 705, in generate
+    raise ValueError(
+ValueError: Resposta sem texto final (conteúdo final ausente; tokens de saída: 1400). O consumo do pedido foi contabilizado quando comunicado pelo fornecedor. Tenta novamente com DeepSeek V3.2 ou usa uma pergunta mais curta. A NOVA não repetiu a chamada paga automaticamente.
+
+======================================================================
+ERROR: test_offline_mode_blocks_provider_before_reading_key (test_reliability.ReliabilityTests.test_offline_mode_blocks_provider_before_reading_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 54, in test_offline_mode_blocks_provider_before_reading_key
+    with self.assertRaisesRegex(ValueError, 'offline'): server.post_remote({})
+                                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/work/nova-ai-oppo-private/server.py", line 157, in post_remote
+    with urllib.request.urlopen(req, timeout=150) as res:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 1427, in _send_request
+    self.putheader(hdr, value)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 1363, in putheader
+    if _is_illegal_header_value(values[i]):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'MagicMock'
+
+======================================================================
+FAIL: test_boolean_usage_tokens_are_not_treated_as_one (test_reliability.ReliabilityTests.test_boolean_usage_tokens_are_not_treated_as_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 30, in test_boolean_usage_tokens_are_not_treated_as_one
+    self.assertEqual(server._nonnegative_int(True, 100), 100)
+AssertionError: 1 != 100
+
+======================================================================
+FAIL: test_launcher_uses_selected_port (test_reliability.ReliabilityTests.test_launcher_uses_selected_port)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/nova-ai-oppo-private/tests/test_reliability.py", line 23, in test_launcher_uses_selected_port
+    self.assertIn('NOVA_PORT', text)
+AssertionError: 'NOVA_PORT' not found in '#!/data/data/com.termux/files/usr/bin/bash\nset -euo pipefail\nROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\nmkdir -p "$ROOT/logs"\nif curl -fsS --max-time 2 http://127.0.0.1:8765/api/health >/dev/null 2>&1; then\n  echo \'A porta 8765 já tem um servidor. Confirma se é uma versão anterior da NOVA e pára-a com o respetivo parar.sh antes de iniciar a v0.3.\' >&2; exit 1\nfi\nif (echo > /dev/tcp/127.0.0.1/8765) >/dev/null 2>&1; then\n  echo \'Porta 8765 já ocupada por outro processo; não vou interferir.\' >&2; exit 1\nfi\ncd "$ROOT"\nnohup python3 "$ROOT/server.py" > "$ROOT/logs/nova.log" 2>&1 < /dev/null &\nPID=$!\nprintf \'%s\\n\' "$PID" > "$ROOT/logs/nova.pid"\nsleep 1\nif ! kill -0 "$PID" 2>/dev/null; then\n  echo \'Erro ao iniciar: vê logs/nova.log\';exit 1\nfi\nprintf \'NOVA iniciada em http://127.0.0.1:8765\\nPara desligar: bash parar.sh\\n\'\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.086s
+
+FAILED (failures=2, errors=4)

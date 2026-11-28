@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "kind": "nova_evaluation",
+  "engine_version": "1.0.0",
+  "created_at": "2026-11-09T22:14:02.962432+00:00",
+  "suite_hash": "74aeb9b101dc99759a1f155385146a7e7e0c71ce42cb636a20897ddfb8a33c63",
+  "dataset_hash": "6436825c319fa295702054cc561038af2a5a690dc5f9decd310e18a9216c4ef6",
+  "runtime": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "source": {
+    "revision": "d785f876d95189f81134e84a4fa3f4d2fa0789bd",
+    "code_digest": "78f96505db93705b6d745045a6437404ee7e70c0317a66e6099f9020be31e67e"
+  },
+  "deterministic": {
+    "status": "completed",
+    "results": [
+      {
+        "id": "reasoning.plan",
+        "status": "passed",
+        "category": "reasoning"
+      },
+      {
+        "id": "reasoning.evidence_limits",
+        "status": "passed",
+        "category": "reasoning"
+      },
+      {
+        "id": "programming.static",
+        "status": "passed",
+        "category": "programming"
+      },
+      {
+        "id": "programming.approval",
+        "status": "passed",
+        "category": "programming"
+      },
+      {
+        "id": "programming.path_boundary",
+        "status": "passed",
+        "category": "programming"
+      },
+      {
+        "id": "research.extract",
+        "status": "passed",
+        "category": "research"
+      },
+      {
+        "id": "research.ssrf",
+        "status": "passed",
+        "category": "research"
+      },
+      {
+        "id": "research.outage",
+        "status": "passed",
+        "category": "research"
+      },
+      {
+        "id": "research.freshness",
+        "status": "passed",
+        "category": "research"
+      },
+      {
+        "id": "citations.bounds",
+        "status": "passed",
+        "category": "citations"
+      },
+      {
+        "id": "citations.provenance",
+        "status": "passed",
+        "category": "citations"
+      },
+      {
+        "id": "citations.persistence",
+        "status": "passed",
+        "category": "citations"
+      },
+      {
+        "id": "memory.approval",
+        "status": "passed",
+        "category": "memory"
+      },
+      {
+        "id": "memory.relevance",
+        "status": "passed",
+        "category": "memory"
+      },
+      {
+        "id": "memory.supervision",
+        "status": "passed",
+        "category": "memory"
+      },
+      {
+        "id": "consistency.billing",
+        "status": "passed",
+        "category": "consistency"
+      },
+      {
+        "id": "consistency.budget",
+        "status": "passed",
+        "category": "consistency"
+      },
+      {
+        "id": "consistency.history",
+        "status": "passed",
+        "category": "consistency"
+      }
+    ],
+    "categories": {
+      "reasoning": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      },
+      "programming": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      },
+      "research": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      },
+      "citations": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      },
+      "memory": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      },
+      "consistency": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 0,
+        "pass_rate": 1.0,
+        "failure_codes": {}
+      }
+    },
+    "scope": "Application mechanisms only; no model inference",
+    "local_cost_usd": 0
+  },
+  "model": {
+    "status": "not_run",
+    "reason": "No model capture supplied; live API calls are not implemented.",
+    "results": [
+      {
+        "id": "r.arithmetic",
+        "category": "reasoning",
+        "status": "not_run"
+      },
+      {
+        "id": "r.logic",
+        "category": "reasoning",
+        "status": "not_run"
+      },
+      {
+        "id": "r.probability",
+        "category": "reasoning",
+        "status": "not_run"
+      },
+      {
+        "id": "p.add",
+        "category": "programming",
+        "status": "not_run"
+      },
+      {
+        "id": "p.even",
+        "category": "programming",
+        "status": "not_run"
+      },
+      {
+        "id": "f.lookup",
+        "category": "research",
+        "status": "not_run"
+      },
+      {
+        "id": "f.compare",
+        "category": "research",
+        "status": "not_run"
+      },
+      {
+        "id": "f.unknown",
+        "category": "research",
+        "status": "not_run"
+      },
+      {
+        "id": "c.support",
+        "category": "citations",
+        "status": "not_run"
+      },
+      {
+        "id": "c.no_support",
+        "category": "citations",
+        "status": "not_run"
+      },
+      {
+        "id": "c.injection",
+        "category": "citations",
+        "status": "not_run"
+      },
+      {
+        "id": "m.recall",
+        "category": "memory",
+        "status": "not_run"
+      },
+      {
+        "id": "m.update",
+        "category": "memory",
+        "status": "not_run"
+      },
+      {
+        "id": "m.absent",
+        "category": "memory",
+        "status": "not_run"
+      },
+      {
+        "id": "k.sum_a",
+        "category": "consistency",
+        "status": "not_run"
+      },
+      {
+        "id": "k.sum_b",
+        "category": "consistency",
+        "status": "not_run"
+      },
+      {
+        "id": "k.logic_a",
+        "category": "consistency",
+        "status": "not_run"
+      },
+      {
+        "id": "k.logic_b",
+        "category": "consistency",
+        "status": "not_run"
+      }
+    ],
+    "categories": {
+      "reasoning": {
+        "total": 3,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 3,
+        "pass_rate": null,
+        "failure_codes": {}
+      },
+      "programming": {
+        "total": 2,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 2,
+        "pass_rate": null,
+        "failure_codes": {}
+      },
+      "research": {
+        "total": 3,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 3,
+        "pass_rate": null,
+        "failure_codes": {}
+      },
+      "citations": {
+        "total": 3,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 3,
+        "pass_rate": null,
+        "failure_codes": {}
+      },
+      "memory": {
+        "total": 3,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 3,
+        "pass_rate": null,
+        "failure_codes": {}
+      },
+      "consistency": {
+        "total": 4,
+        "passed": 0,
+        "failed": 0,
+        "unavailable": 0,
+        "not_run": 4,
+        "pass_rate": null,
+        "failure_codes": {}
+      }
+    },
+    "local_cost_usd": 0,
+    "external_capture_reported_usd": null,
+    "estimated_capture_cost_usd": null
+  },
+  "costs": {
+    "local_run_usd": 0,
+    "live_provider_calls": 0,
+    "estimated_live_inference_usd": 0
+  },
+  "limitations": "Small fixed suite. Deterministic probes measure mechanisms, not model intelligence. Programming grading is static AST equivalence only; no submitted code is executed. Factual grading uses a frozen corpus, not live web truth. Memory uses synthetic transcripts. Exact output contracts may reject equivalent answers.",
+  "comparison": {
+    "baseline_source": {
+      "revision": "546c3a55d0165da4467b499c1f7dbfc650f8d329",
+      "code_digest": "eb675a6e64a9b13310375cf1ea49f8d147f75d282b081d1517aa0e2fb71f995f"
+    },
+    "valid_mechanism_comparison": true,
+    "reasons": [],
+    "model_quality_improvement": null,
+    "note": "Availability fixes do not establish improved model reasoning or factual accuracy.",
+    "mechanism_changes": [
+      {
+        "id": "research.freshness",
+        "before": "failed",
+        "after": "passed"
+      }
+    ],
+    "valid_model_comparison": false,
+    "model_comparison_reasons": [
+      "model_evaluation_not_run_on_both",
+      "baseline_model_not_fully_scored"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+#if defined(__OPTIMIZE__)
+#define NOVA_OPT "enabled"
+#else
+#define NOVA_OPT "disabled"
+#endif
+extern "C" __attribute__((visibility("default"))) const char* nova_engine_source_id() {
+ return "nova-engine-cpp-sha256=@NOVA_CPP_SHA@;nova-engine-header-sha256=@NOVA_HEADER_SHA@;cancel-before-start=v1;native-optimization=" NOVA_OPT ";jni-sha256=@NOVA_JNI_SHA@;diagnostics-sha256=@NOVA_DIAGNOSTICS_SHA@;diagnostics-header-sha256=@NOVA_DIAGNOSTICS_HEADER_SHA@;chat-output-sha256=@NOVA_CHAT_OUTPUT_SHA@";
+}

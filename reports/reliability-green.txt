@@ -1,0 +1,13 @@
+test_boolean_usage_tokens_are_not_treated_as_one (test_reliability.ReliabilityTests.test_boolean_usage_tokens_are_not_treated_as_one) ... ok
+test_expired_upload_is_cancelled_without_recursion (test_reliability.ReliabilityTests.test_expired_upload_is_cancelled_without_recursion) ... ok
+test_launcher_uses_selected_port (test_reliability.ReliabilityTests.test_launcher_uses_selected_port) ... ok
+test_malformed_sources_do_not_break_search (test_reliability.ReliabilityTests.test_malformed_sources_do_not_break_search) ... ok
+test_naive_legacy_learning_dates_are_handled (test_reliability.ReliabilityTests.test_naive_legacy_learning_dates_are_handled) ... ok
+test_news_request_stops_when_search_unavailable (test_reliability.ReliabilityTests.test_news_request_stops_when_search_unavailable) ... ok
+test_offline_mode_blocks_provider_before_reading_key (test_reliability.ReliabilityTests.test_offline_mode_blocks_provider_before_reading_key) ... ok
+test_query_removes_plural_news_prefix (test_reliability.ReliabilityTests.test_query_removes_plural_news_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.103s
+
+OK

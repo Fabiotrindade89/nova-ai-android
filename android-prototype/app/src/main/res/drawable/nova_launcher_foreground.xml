@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Same as NOVA welcome mark: light rounded tile, single dark N. -->
+    <path
+        android:fillColor="#F1F1F3"
+        android:pathData="M31,20 L77,20 C83.1,20 88,24.9 88,31 L88,77 C88,83.1 83.1,88 77,88 L31,88 C24.9,88 20,83.1 20,77 L20,31 C20,24.9 24.9,20 31,20 Z" />
+    <path
+        android:fillColor="#161618"
+        android:pathData="M39,72 L39,37 L47,37 L62,60 L62,37 L70,37 L70,72 L62,72 L47,49 L47,72 Z" />
+</vector>

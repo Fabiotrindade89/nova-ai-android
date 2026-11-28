@@ -1,0 +1,329 @@
+{
+  "revision": "546c3a55d0165da4467b499c1f7dbfc650f8d329",
+  "sha256": {
+    "server.py": "a1b51a326da9d72b1f29aaee9f84efc77d803c158cab28650f52c9a6f606e978",
+    "nova_codelab.py": "c1283117d9e5ce6ff7839fe8b309b8669f5641ef37f69a7892c8b328a9718293",
+    "nova_files.py": "e43e20b4e71bd04a291f8b534b58ad1f524ba6286ca8573c0030f382c98500c1",
+    "nova_intelligence.py": "0034b758930493795033555d81efca967d885d2f960f90d987a8410004cfaa57",
+    "nova_investigate.py": "7f6b819bb6974f45d6f29da3936b26ca28a2f015f46cb4522b7533c011fa0a93",
+    "nova_lab_audit.py": "6bba8c7c3f13e19711510e864a53b0aec15e57b6894f41553b3a8b937af709c4",
+    "nova_qualityloop.py": "7057125bac968a7c5d87df48e019e345b55aa5bb27173380a105c81736ed1fd5",
+    "nova_research.py": "a4258ca155d62ec62617e82256d2a68d989eb77501450dce6b7456efd4339d1f",
+    "nova_transparency.py": "69dfec35a1b94ec70ddaccc6d6b612a12b9cb071f9da7fa0c6c979fb64d398b1",
+    "nova_uploads.py": "b16bcd4ec8a6db55138c1baa1d43b26284d029fa19789480976be74696c9318c"
+  },
+  "tables": {
+    "chat": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "role",
+        "type": "TEXT"
+      },
+      {
+        "name": "content",
+        "type": "TEXT"
+      },
+      {
+        "name": "ts",
+        "type": "TEXT"
+      }
+    ],
+    "chat_sources": [
+      {
+        "name": "chat_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "sources_json",
+        "type": "TEXT"
+      }
+    ],
+    "chat_quality": [
+      {
+        "name": "chat_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "quality_json",
+        "type": "TEXT"
+      }
+    ],
+    "memories": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "content",
+        "type": "TEXT"
+      }
+    ],
+    "cost": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "month",
+        "type": "TEXT"
+      },
+      {
+        "name": "model",
+        "type": "TEXT"
+      },
+      {
+        "name": "usd",
+        "type": "REAL"
+      },
+      {
+        "name": "source",
+        "type": "TEXT"
+      },
+      {
+        "name": "input_tokens",
+        "type": "INTEGER"
+      },
+      {
+        "name": "output_tokens",
+        "type": "INTEGER"
+      }
+    ],
+    "learning_topics": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "topic",
+        "type": "TEXT"
+      },
+      {
+        "name": "last_run",
+        "type": "TEXT"
+      },
+      {
+        "name": "last_error",
+        "type": "TEXT"
+      },
+      {
+        "name": "enabled",
+        "type": "INTEGER"
+      }
+    ],
+    "knowledge": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "topic",
+        "type": "TEXT"
+      },
+      {
+        "name": "title",
+        "type": "TEXT"
+      },
+      {
+        "name": "url",
+        "type": "TEXT"
+      },
+      {
+        "name": "snippet",
+        "type": "TEXT"
+      },
+      {
+        "name": "fetched_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "page_excerpt",
+        "type": "TEXT"
+      },
+      {
+        "name": "read_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "published_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "read_error",
+        "type": "TEXT"
+      }
+    ],
+    "memory_candidates": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "content",
+        "type": "TEXT"
+      },
+      {
+        "name": "origin",
+        "type": "TEXT"
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT"
+      }
+    ],
+    "settings": [
+      {
+        "name": "k",
+        "type": "TEXT"
+      },
+      {
+        "name": "v",
+        "type": "TEXT"
+      }
+    ],
+    "attachments": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "filename",
+        "type": "TEXT"
+      },
+      {
+        "name": "ext",
+        "type": "TEXT"
+      },
+      {
+        "name": "text",
+        "type": "TEXT"
+      },
+      {
+        "name": "notes",
+        "type": "TEXT"
+      },
+      {
+        "name": "sha256",
+        "type": "TEXT"
+      },
+      {
+        "name": "added_at",
+        "type": "TEXT"
+      }
+    ],
+    "lab_proposals": [
+      {
+        "name": "id",
+        "type": "TEXT"
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "prompt",
+        "type": "TEXT"
+      },
+      {
+        "name": "files_json",
+        "type": "TEXT"
+      },
+      {
+        "name": "status",
+        "type": "TEXT"
+      },
+      {
+        "name": "project_id",
+        "type": "TEXT"
+      },
+      {
+        "name": "model",
+        "type": "TEXT"
+      }
+    ],
+    "response_feedback": [
+      {
+        "name": "chat_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "rating",
+        "type": "INTEGER"
+      },
+      {
+        "name": "comment",
+        "type": "TEXT"
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT"
+      }
+    ],
+    "learned_rules": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "code",
+        "type": "TEXT"
+      },
+      {
+        "name": "title",
+        "type": "TEXT"
+      },
+      {
+        "name": "instruction",
+        "type": "TEXT"
+      },
+      {
+        "name": "source",
+        "type": "TEXT"
+      },
+      {
+        "name": "status",
+        "type": "TEXT"
+      },
+      {
+        "name": "occurrences",
+        "type": "INTEGER"
+      },
+      {
+        "name": "origin_chat_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT"
+      }
+    ],
+    "provider_diagnostics": [
+      {
+        "name": "id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT"
+      },
+      {
+        "name": "model",
+        "type": "TEXT"
+      },
+      {
+        "name": "category",
+        "type": "TEXT"
+      },
+      {
+        "name": "finish_reason",
+        "type": "TEXT"
+      },
+      {
+        "name": "cost_usd",
+        "type": "REAL"
+      }
+    ]
+  }
+}

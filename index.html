@@ -1,0 +1,1115 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOVA AI 0.9.2 · OPPO</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#18181b;--panel2:#242427;--line:#36363a;--text:#f1f1f2;--mute:#a6a6ad;--accent:#ededee;--focus:#a5a5a9}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Roboto,Arial,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit}
+button,select,input:not([type=checkbox]){background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.48;cursor:wait}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button.tiny{font-size:12px;padding:7px 10px}button.primary{background:var(--accent);color:#161618;border:0;font-weight:700}
+button.icon-btn{height:41px;width:41px;min-width:41px;display:grid;place-items:center;border:0;background:transparent;border-radius:12px;padding:0;font-size:23px}
+button.icon-btn:hover{background:#242426}button.icon-btn:active{background:#313135}
+.app{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.topbar{height:60px;min-height:60px;background:#101012;border-bottom:1px solid #252528;display:flex;align-items:center;justify-content:space-between;padding:0 11px;gap:6px}
+.brand{display:flex;align-items:center;gap:5px;min-width:0}.brandmark{width:30px;height:30px;background:#e7e7e9;border-radius:9px;display:grid;place-items:center;color:#131315;font-size:17px;font-weight:900}
+.brandname{font-size:18px;font-weight:730;letter-spacing:-.4px;white-space:nowrap}.headright{display:flex;align-items:center;gap:5px;min-width:0}
+.model-wrap{min-width:0;display:flex}.model-wrap select{font-size:12px;min-width:0;width:min(38vw,175px);border:0;background:#202023;padding:9px 26px 9px 10px;border-radius:30px;text-overflow:ellipsis;white-space:nowrap}
+#clearBtn{font-size:24px}.main{display:flex;flex:1;min-height:0;flex-direction:column;max-width:900px;width:100%;margin:auto}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;padding:18px clamp(13px,4vw,30px);scrollbar-color:#414146 transparent;overscroll-behavior:contain}
+.welcome{margin:auto;max-width:550px;text-align:center;color:var(--mute)}.welcome h2{font-size:30px;line-height:1.25;font-weight:600;letter-spacing:-.9px;color:var(--text);margin:0 0 12px}.welcome p{font-size:14px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 15px;border-radius:17px;max-width:100%;align-self:stretch;background:transparent;border:0;line-height:1.6;color:#ededee}
+.msg.user{align-self:flex-end;background:#2b2b2f;max-width:91%;padding:11px 15px;border-radius:22px}
+.who{font-size:11px;font-weight:760;letter-spacing:.7px;color:#b6b6bf;margin-bottom:7px}.msg.user .who{display:none}
+.sources{border-top:1px solid #37373d;margin-top:13px;padding-top:10px;font-size:12px;color:#aaaab0}.sources a,.resource a{display:block;margin-top:8px;color:#d1d1d9;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.quality-report{font-size:12px;color:#bcbcc4;border-top:1px solid #36363a;margin-top:12px;padding-top:8px}.quality-report summary{cursor:pointer;list-style:revert}.quality-report p{margin:6px 0 0;white-space:normal}.copy-actions{display:flex;justify-content:flex-start;margin-top:11px}.copy-answer{color:#bdbdc3;font-size:12px;min-height:34px;padding:5px 11px;border-radius:20px;background:#202024;border-color:#353539}.copy-answer:hover{background:#353539;color:#fff}
+.rating-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:6px}
+.rating-actions button{font-size:12px;border:1px solid #353539;background:#202024;border-radius:18px;min-height:34px;padding:5px 9px;color:#bdbdc3}
+.rating-actions button[aria-pressed="true"]{background:#4b4b50;color:#fff;border-color:#7c7c82}
+#qualityMetrics{white-space:pre-wrap;color:#cfcfd4;font-size:13px;line-height:1.65}
+.composer{width:100%;background:#101012;border-top:1px solid #29292d;padding:10px 13px max(12px,env(safe-area-inset-bottom));flex-shrink:0;position:relative}
+.input-shell{background:#242427;border:1px solid #37373b;border-radius:23px;max-width:800px;margin:auto;padding:10px 11px 9px;box-shadow:0 6px 18px #0002}
+.input-shell:focus-within{border-color:#59595f}
+.compose{display:flex;min-width:0}.compose textarea{background:transparent;color:var(--text);border:0;resize:none;outline:0;flex:1;min-width:0;min-height:84px;max-height:min(39dvh,230px);width:100%;padding:6px 7px 8px;line-height:1.5;overflow-y:auto;font-size:15px}
+.compose textarea:focus{outline:none}.compose textarea::placeholder{color:#a1a1a8}
+.compose-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:45px}.compose-left{display:flex;align-items:center;gap:10px;min-width:0}
+#toolsToggle{border:1px solid #505056;background:#333338;border-radius:50%;height:38px;width:38px;min-width:38px;padding:0;font-size:27px;line-height:1;display:grid;place-items:center;font-weight:300}
+#toolsToggle[aria-expanded=true]{transform:rotate(45deg);background:#414146}
+#toolsSummary{font-size:12px;color:#aaaab1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#send{border-radius:50%;width:42px;height:42px;min-width:42px;padding:0;font-size:26px;display:grid;place-items:center;line-height:1;background:#eeeef0;color:#161618;border:0}
+#send:disabled{background:#626268;color:#c8c8ce}
+.tools-panel{background:#212124;border:1px solid #39393e;border-radius:19px;padding:13px;margin:0 auto 9px;max-width:800px;max-height:min(44dvh,370px);overflow-y:auto;box-shadow:0 -12px 30px #0006}
+.tools-panel[hidden]{display:none!important}.tool-heading{display:flex;align-items:center;justify-content:space-between;color:#f0f0f3;font-weight:650;padding:0 3px 9px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-item{display:flex;align-items:center;gap:8px;min-height:48px;background:#303035;border:1px solid #414147;border-radius:13px;padding:9px 11px;font-size:13px;cursor:pointer}
+.tool-item input{accent-color:#dedee2;flex-shrink:0;width:17px;height:17px}.tool-item:has(input:disabled){opacity:.55}
+.tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tool-buttons button{font-size:12px;min-height:42px;text-align:center}.tool-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;color:#b0b0b7;font-size:12px}.tool-footer .tag{font-size:11px}
+.navbg{position:fixed;inset:0;z-index:20;background:#000a;display:none}.navbg.open{display:block}.navpanel{background:#1a1a1d;width:min(83vw,330px);height:100%;border-right:1px solid #333338;padding:20px 16px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+.navpanel h2{font-size:22px;margin:3px 0 20px}.navpanel .nav-action{text-align:left;background:transparent;border:0;font-size:15px;padding:12px 14px;border-radius:12px;width:100%;color:#eeeef0}
+.navpanel .nav-action:hover{background:#2b2b30}.navstatus{margin-top:auto;padding:13px 4px 5px;font-size:12px;color:#a1a1a9;border-top:1px solid #39393e;line-height:1.55}
+.drawerbg{position:fixed;inset:0;background:#000c;display:none;z-index:30}.drawerbg.open{display:block}
+.drawer{margin-left:auto;width:min(100%,580px);height:100%;background:#18181a;border-left:1px solid #39393d;overflow-y:auto;padding:23px 17px max(30px,env(safe-area-inset-bottom))}
+.drawer h2{font-size:20px;margin:0;letter-spacing:-.3px}.drawer input[type=text]{width:100%;margin:10px 0}.drawer input[type=checkbox]{accent-color:#dcdcdf}.drawer p{overflow-wrap:anywhere}
+.entry{border:1px solid #39393d;background:#242427;border-radius:14px;padding:12px;margin-top:11px;overflow-wrap:anywhere}.entry label{min-width:0}.entry input[type=file]{width:100%;max-width:100%;font-size:12px}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.row.end{justify-content:flex-end}
+.hint{font-size:12px;color:var(--mute);line-height:1.55}.tag{font-size:11px;border:1px solid #414147;border-radius:20px;padding:4px 8px;color:#cbcbcf;white-space:nowrap}
+@media(min-width:700px){.chat{padding:24px 40px}.msg.user{max-width:78%}.msg{max-width:90%}.composer{padding:15px 20px max(18px,env(safe-area-inset-bottom))}.topbar{padding:0 24px}}
+@media(max-width:365px){.brandname{font-size:16px}.model-wrap select{width:110px}.tool-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s ease,border-color .12s ease}.msg{animation:appear .15s ease}@keyframes appear{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+
+/* NOVA v0.9.1: clean, readable responses; never interpret untrusted HTML. */
+.msg.assistant{white-space:normal;line-height:1.65}
+.msg.user{white-space:pre-wrap}
+.msg.system{background:#202024;border:1px solid #484850;color:#d6d6dd;border-radius:13px;white-space:pre-wrap;font-size:13px}
+.msg.system .who{color:#c2c2cb}
+.message-content{min-width:0;overflow-wrap:anywhere}
+.message-content> :first-child{margin-top:0}
+.message-content> :last-child{margin-bottom:0}
+.message-content p{margin:0 0 13px}
+.message-content h2,.message-content h3,.message-content h4,.message-content h5,.message-content h6{font-size:1.04em;line-height:1.35;color:#f3f3f5;font-weight:700;margin:21px 0 9px;letter-spacing:-.1px}
+.message-content h2{font-size:1.18em}
+.message-content h3{font-size:1.10em}
+.message-content ul,.message-content ol{padding-left:22px;margin:8px 0 15px}
+.message-content li{margin:5px 0;padding-left:3px}
+.message-content strong{font-weight:720;color:#fff}
+.message-content em{font-style:italic}
+.message-content a{color:#dfdfe5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.message-content blockquote{border-left:3px solid #696971;padding:2px 0 2px 14px;margin:16px 0;color:#c7c7d0}
+.message-content hr{height:1px;border:0;background:#38383e;margin:17px 0}
+.message-content :not(pre)>code{font-size:.91em;background:#28282d;border:1px solid #404046;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.message-content pre{max-width:100%;overflow-x:auto;background:#18181c;border:1px solid #38383d;border-radius:12px;margin:13px 0;padding:13px 14px;white-space:pre;font-size:12px;line-height:1.55}
+.message-content pre code{white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.md-table-scroll{overflow-x:auto;max-width:100%;margin:13px 0;-webkit-overflow-scrolling:touch}
+.md-table-scroll table{width:100%;border-collapse:collapse;min-width:330px;font-size:13px}
+.md-table-scroll th,.md-table-scroll td{padding:8px 10px;border:1px solid #3a3a40;text-align:left;vertical-align:top}
+.md-table-scroll th{background:#232328;font-weight:680}
+.copy-actions{gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.rating-actions{gap:5px;margin-left:0}
+.rating-actions button{white-space:nowrap}
+@media(max-width:390px){.copy-actions button{font-size:11px;padding:7px 9px}}
+/* NOVA MONO UI V2 — neutral monochrome redesign, styling only; no route or data change. */
+:root{
+  color-scheme:dark;
+  --bg:#101012;--panel:#19191c;--panel2:#29292d;--line:#3a3a40;
+  --text:#f5f5f6;--mute:#adaeb5;--accent:#f3f3f4;--focus:#c5c5c9;
+}
+html,body{background:var(--bg)}
+body{color:var(--text);font-size:15px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit}
+button{transition:background-color .15s,border-color .15s,transform .12s}
+button:active:not(:disabled){transform:scale(.985)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #dcdce1;outline-offset:2px}
+button:disabled{opacity:.48}
+button.primary{background:#f3f3f4;color:#161618;border:1px solid #f3f3f4}
+button.primary:hover:not(:disabled){background:#dcdce0;border-color:#dcdce0}
+button.tiny{min-height:35px;border-radius:12px;font-weight:550;background:#29292d}
+button.icon-btn{height:44px;width:44px;min-width:44px;background:transparent;border:1px solid transparent;border-radius:13px;color:#e5e5e8;display:grid;place-items:center}
+button.icon-btn:hover,button.icon-btn:focus-visible{background:#29292e;border-color:#3e3e45}
+.app{background:var(--bg)}
+.topbar{height:62px;min-height:62px;gap:9px;padding:0 clamp(10px,3vw,26px);background:#121214;border-bottom:1px solid #29292d;box-shadow:0 1px 0 #ffffff05}
+.brand{gap:9px}
+.brandmark{width:34px;height:34px;border-radius:11px;background:#eeeeef;color:#151517;font-weight:850;font-size:18px;box-shadow:none}
+.brandname{font-size:19px;letter-spacing:-.65px;font-weight:770}
+.headright{gap:5px}
+.model-wrap select{width:clamp(105px,34vw,184px);background:#252529;border:1px solid #414146;color:#e8e8eb;border-radius:14px;font-size:12px;font-weight:590;padding:10px 25px 10px 11px}
+#openNav{font-size:21px}
+#clearBtn{font-size:24px;border:1px solid #38383e;background:#202024}
+#clearBtn:hover{background:#35353a}
+.main{max-width:880px}
+.chat{gap:13px;padding:24px clamp(14px,4vw,32px) 17px;scrollbar-color:#4d4d52 transparent}
+.welcome{max-width:560px;padding:22px 10px;margin:auto}
+.welcome::before{content:"N";display:grid;place-items:center;width:62px;height:62px;margin:0 auto 24px;background:#efeff0;color:#1a1a1d;border-radius:20px;font-size:33px;letter-spacing:-2px;font-weight:800;box-shadow:0 7px 28px #ffffff09}
+.welcome h2{font-size:clamp(27px,6.8vw,36px);font-weight:720;line-height:1.17;letter-spacing:-1.1px;margin-bottom:12px;color:#f6f6f8}
+.welcome p{font-size:14px;line-height:1.65;color:#b8b8c0}
+.msg{padding:13px 11px;color:#eeeeef;line-height:1.65}
+.msg.assistant{background:transparent;border:0}
+.msg.user{background:#29292e;border:1px solid #37373e;max-width:87%;border-radius:20px 20px 6px 20px;padding:12px 16px;box-shadow:0 2px 9px #0002;color:#f3f3f5}
+.who{font-size:11px;letter-spacing:.45px;color:#bdbdc5;font-weight:740}
+.message-content h2,.message-content h3,.message-content h4,.message-content h5,.message-content h6{color:#f8f8fa}
+.message-content strong{color:#fff}
+.message-content a,.sources a,.resource a{color:#eeeeef;text-decoration-color:#a6a6b1}
+.message-content blockquote{border-left-color:#858590;color:#c8c8ce}
+.message-content pre{background:#19191e;border:1px solid #39393f;border-radius:14px}
+.message-content :not(pre)>code{background:#2a2a30;border-color:#45454d;color:#e5e5e9}
+.md-table-scroll th{background:#29292e}
+.md-table-scroll th,.md-table-scroll td{border-color:#424249}
+.sources,.quality-report{border-top-color:#3c3c43;color:#b6b6be}
+.copy-actions{gap:8px;margin-top:15px}
+.copy-answer,.rating-actions button{background:#232327;border:1px solid #3f3f47;border-radius:11px;color:#cfcfd4;font-size:12px;min-height:36px}
+.copy-answer:hover,.rating-actions button:hover{background:#34343a;color:#fff}
+.rating-actions button[aria-pressed="true"]{background:#48484e;color:#fff;border-color:#93939b}
+.composer{background:#111113;border-top:1px solid #2a2a2f;padding:12px clamp(10px,3vw,22px) max(12px,env(safe-area-inset-bottom));box-shadow:0 -10px 22px #0002}
+.input-shell{max-width:780px;padding:11px 12px 9px;background:#26262b;border:1px solid #49494f;border-radius:24px;box-shadow:0 6px 24px #0004}
+.input-shell:focus-within{border-color:#8f8f98;box-shadow:0 0 0 2px #aaaab11c,0 6px 24px #0004}
+.compose textarea{min-height:54px;max-height:min(36dvh,230px);padding:5px 6px 10px;background:transparent;color:#f6f6f7;font-size:16px;line-height:1.55}
+.compose textarea::placeholder{color:#b0b0b8}
+.compose-foot{min-height:46px;gap:8px}
+.compose-left{gap:9px}
+#toolsToggle{width:43px;height:43px;min-width:43px;display:grid;place-items:center;border-radius:13px;background:#37373d;border:1px solid #53535b;color:#eeeef0;font-size:25px;box-shadow:inset 0 1px 0 #ffffff08}
+#toolsToggle:hover,#toolsToggle[aria-expanded=true]{background:#4a4a51}
+#toolsSummary{color:#bbbcc3;font-size:12px}
+#send{width:44px;height:44px;min-width:44px;border-radius:13px;background:#f1f1f2;color:#121214;font-size:24px;font-weight:700;box-shadow:none}
+#send:hover:not(:disabled){background:#d5d5d9}
+#send:disabled{background:#595960;color:#c0c0c7}
+.tools-panel{border-radius:18px;background:#1b1b20;border:1px solid #424249;box-shadow:0 -10px 25px #0007;padding:14px}
+.tool-heading{font-weight:710;color:#f1f1f2}
+.tool-grid{gap:9px}
+.tool-item{background:#2b2b31;border:1px solid #47474f;border-radius:13px;min-height:56px;padding:11px;font-size:13px;line-height:1.4}
+.tool-item:hover{background:#36363d;border-color:#676771}
+.tool-item input,.drawer input[type=checkbox]{accent-color:#dcdce1}
+.tool-buttons{gap:9px}
+.tool-buttons button{min-height:44px;border-radius:12px;background:#26262c;border:1px solid #4c4c55;font-size:12px}
+.tool-buttons button:hover{background:#37373e}
+.tool-footer{color:#b3b3bb}
+.tag{background:#2b2b30;border:1px solid #4b4b53;border-radius:18px;color:#cfcfd6;padding:5px 9px}
+.navbg{background:#000b}
+.navpanel{background:#17171b;border-right:1px solid #3c3c42;padding:22px 15px max(18px,env(safe-area-inset-bottom));gap:10px}
+.navpanel h2{font-size:22px;font-weight:760;letter-spacing:-.5px}
+.navpanel .nav-action{display:flex;align-items:center;width:100%;min-height:54px;margin:0;border:1px solid #393940;background:#222227;color:#e8e8ec;font-weight:570;border-radius:14px;padding:13px 16px;box-shadow:0 1px 2px #0002}
+.navpanel .nav-action:hover,.navpanel .nav-action:focus-visible{background:#333339;border-color:#55555f}
+.navstatus{color:#b4b4bc;border-top-color:#404047}
+.drawerbg{background:#000d}
+.drawer{background:#17171b;border-left:1px solid #3f3f45;padding:23px 17px max(30px,env(safe-area-inset-bottom))}
+.drawer h2{font-size:21px;font-weight:750;letter-spacing:-.5px}
+.drawer p.hint{font-size:13px;line-height:1.65;color:#bcbcc3}
+.drawer .entry{background:#222227;border:1px solid #3c3c44;border-radius:16px;padding:15px;margin-top:13px;box-shadow:0 2px 7px #0002}
+.drawer .entry strong{color:#f3f3f5}
+.drawer button:not(.icon-btn){min-height:42px;border-radius:12px;background:#303036;border:1px solid #52525a;color:#ededf0;padding:9px 13px}
+.drawer button:not(.icon-btn):hover{background:#3d3d44}
+.drawer input[type=file]{background:#1b1b20;border:1px dashed #66666e;border-radius:12px;padding:12px}
+.drawer textarea,.drawer input[type=text]{background:#2b2b31;border:1px solid #52525a;border-radius:12px}
+.drawer input[type=text],.drawer input[type=file],.drawer textarea{min-width:0;max-width:100%}
+.hint{color:#b4b4bd;overflow-wrap:anywhere}
+#filesList{min-width:0}
+#filesList .entry{padding:14px;min-width:0}
+#filesList .entry>.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-content:stretch;align-items:start}
+#filesList .entry>.row>label{display:grid!important;grid-template-columns:21px minmax(0,1fr);gap:12px!important;align-items:start!important;min-width:0;width:100%;cursor:pointer;line-height:1.5}
+#filesList .entry>.row>label input[type=checkbox]{margin:3px 0 0;width:19px;height:19px}
+#filesList .entry>.row>label span{display:block;min-width:0;overflow-wrap:anywhere;word-break:break-word;color:#f1f1f3;font-size:14px}
+#filesList .entry>.row>button{justify-self:start}
+#filesList .entry>.hint{border-top:1px solid #424249;margin-top:13px;padding-top:12px}
+@media(max-width:480px){
+  .topbar{padding-inline:8px;gap:5px}
+  .brand{gap:6px}
+  .brandmark{width:31px;height:31px;border-radius:10px}
+  .brandname{font-size:17px}
+  .model-wrap select{width:clamp(92px,29vw,150px);font-size:11px;padding:9px 20px 9px 9px}
+  .chat{padding-inline:14px}
+  .composer{padding-inline:8px}
+  .drawer{width:100%;padding:21px 14px max(26px,env(safe-area-inset-bottom))}
+  .drawer .entry{padding:13px}
+  .tool-item{padding:9px;font-size:12px}
+}
+@media(max-width:365px){.brandname{font-size:15px}.tool-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+
+/* Tabler Icons SVG masks (MIT), source: github.com/tabler/tabler-icons. Embedded, no CDN. */
+#openNav,#clearBtn,#toolsToggle,#send{font-size:0!important}
+#openNav::before,#clearBtn::before,#toolsToggle::before,#send::before{content:"";display:block;width:22px;height:22px;flex:0 0 22px;background:currentColor}
+#openNav::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206l16%200%22%2F%3E%3Cpath%20d%3D%22M4%2012l16%200%22%2F%3E%3Cpath%20d%3D%22M4%2018l16%200%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206l16%200%22%2F%3E%3Cpath%20d%3D%22M4%2012l16%200%22%2F%3E%3Cpath%20d%3D%22M4%2018l16%200%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#clearBtn::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%207h-1a2%202%200%200%200%20-2%202v9a2%202%200%200%200%202%202h9a2%202%200%200%200%202%20-2v-1%22%2F%3E%3Cpath%20d%3D%22M20.385%206.585a2.1%202.1%200%200%200%20-2.97%20-2.97l-8.415%208.385v3h3l8.385%20-8.415%22%2F%3E%3Cpath%20d%3D%22M16%205l3%203%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%207h-1a2%202%200%200%200%20-2%202v9a2%202%200%200%200%202%202h9a2%202%200%200%200%202%20-2v-1%22%2F%3E%3Cpath%20d%3D%22M20.385%206.585a2.1%202.1%200%200%200%20-2.97%20-2.97l-8.415%208.385v3h3l8.385%20-8.415%22%2F%3E%3Cpath%20d%3D%22M16%205l3%203%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#toolsToggle::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205l0%2014%22%2F%3E%3Cpath%20d%3D%22M5%2012l14%200%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205l0%2014%22%2F%3E%3Cpath%20d%3D%22M5%2012l14%200%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#send::before{mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205l0%2014%22%2F%3E%3Cpath%20d%3D%22M18%2011l-6%20-6%22%2F%3E%3Cpath%20d%3D%22M6%2011l6%20-6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205l0%2014%22%2F%3E%3Cpath%20d%3D%22M18%2011l-6%20-6%22%2F%3E%3Cpath%20d%3D%22M6%2011l6%20-6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#toolsToggle[aria-expanded=true]{transform:none}
+#toolsToggle[aria-expanded=true]::before{transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){#toolsToggle::before{transition:transform .15s}}
+
+/* NOVA COMPACT V3 — small-screen ergonomics, adaptive composer and accessible tools */
+.topbar{height:54px;min-height:54px;gap:5px;padding-inline:10px}
+.brand{gap:6px}.brandname{font-size:17px;letter-spacing:-.35px}
+.brandmark{width:29px;height:29px;font-size:16px;border-radius:9px}
+.topbar .icon-btn{height:38px;width:38px;min-width:38px;border-radius:11px}
+.headright{gap:4px}
+.model-wrap select{font-size:12px;min-height:38px;height:38px;max-width:100%;padding-block:6px;border-radius:12px}
+#clearBtn{border:0;background:transparent}
+.main{min-height:0}
+.chat{padding-block:15px 12px;gap:7px}
+.msg{line-height:1.58;padding-block:8px}
+.msg.assistant{padding-block:9px 12px}
+.msg.user{border-radius:18px;padding:9px 13px}
+.message-content p{margin-bottom:11px}
+.message-content ul,.message-content ol{margin:7px 0 12px}
+.message-content li{margin-block:3px}
+.copy-actions{margin-top:9px;gap:5px}
+.copy-answer,.rating-actions button{min-height:32px;padding:5px 9px;font-size:11px}
+.rating-actions button{filter:grayscale(1)}
+.composer{background:#111113;padding:7px 10px max(9px,env(safe-area-inset-bottom));border-top:1px solid #29292d}
+.input-shell{max-width:780px;padding:7px 10px 6px;border-radius:22px;border:1px solid #3d3d43;box-shadow:0 3px 12px #0003}
+.input-shell:focus-within{border-color:#77777e}
+.compose{min-height:0}
+.compose textarea,#question{box-sizing:border-box;resize:none;width:100%;height:43px!important;min-height:43px!important;max-height:min(26dvh,146px)!important;line-height:1.5;padding:8px 5px 9px;margin:0;overflow-y:auto;font-size:16px;color:#f1f1f3}
+@supports (field-sizing:content){
+  #question{field-sizing:content;height:auto!important;overflow-y:auto}
+}
+.compose-foot{min-height:37px;gap:8px}
+.compose-left{gap:7px}
+#toolsToggle,#send{height:36px;width:36px;min-width:36px;border-radius:12px}
+#toolsToggle{border-color:#4b4b52;background:#323238}
+#send{background:#f2f2f3}
+#toolsToggle::before,#send::before{width:20px;height:20px;flex-basis:20px}
+#toolsSummary{font-size:11px;color:#a9a9b2;max-width:62vw}
+.tools-panel{position:absolute;bottom:calc(100% - 1px);left:10px;right:10px;width:auto;max-width:560px;margin:0 auto;padding:11px;border:1px solid #404047;border-radius:17px;background:#1c1c20;box-shadow:0 -8px 24px #0009;max-height:min(47dvh,370px);overflow-y:auto;z-index:10;overscroll-behavior:contain}
+.tools-panel[hidden]{display:none!important}
+.tool-heading{font-size:13px;padding:0 4px 6px;font-weight:650}
+.tool-heading span{font-size:10px!important}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-item{display:flex;align-items:center;gap:8px;min-width:0;min-height:43px;padding:8px 9px;border-radius:11px;border:1px solid #3f3f45;background:#29292e;font-size:12px;line-height:1.25;text-align:left;cursor:pointer}
+.tool-item input{height:17px;width:17px;flex-shrink:0;margin:0;accent-color:#e5e5e7}
+.tool-item:hover{background:#34343a}
+#fileQuick{font-weight:550}
+.tool-tests{border-top:1px solid #393940;margin-top:9px;padding-top:6px}
+.tool-tests summary{list-style:none;cursor:pointer;color:#bdbdc5;font-size:12px;min-height:32px;padding:7px 5px;border-radius:8px;user-select:none}
+.tool-tests summary::-webkit-details-marker{display:none}
+.tool-tests summary::after{content:"⌄";float:right;font-size:16px;line-height:1}
+.tool-tests[open] summary::after{content:"⌃"}
+.tool-tests summary:hover{background:#29292e}
+.tool-tests .tool-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+.tool-tests .tool-buttons button{min-width:0;min-height:43px;padding:6px;font-size:11px;line-height:1.2;border-radius:9px;white-space:normal}
+.tool-footer{margin-top:6px;padding:5px 2px 0;gap:7px;font-size:10px;min-height:26px}
+.tool-footer .tag{font-size:10px;padding:3px 6px;max-width:50%;white-space:normal;text-align:right}
+@media(max-width:480px){
+ .topbar{padding-inline:7px;gap:3px}
+ .brandmark{display:none}
+ .brandname{font-size:17px}
+ .model-wrap select{width:clamp(112px,41vw,171px);font-size:11px}
+ .chat{padding-inline:13px}
+ .composer{padding-inline:8px}
+}
+@media(max-width:350px){
+ .brandname{font-size:16px}
+ .model-wrap select{width:112px}
+ .tool-grid{grid-template-columns:1fr 1fr}
+ .tool-item{font-size:11px;padding-inline:6px}
+ .tools-panel{left:6px;right:6px}
+}
+@media(max-height:570px){.tools-panel{max-height:42dvh}}
+@media(prefers-reduced-motion:reduce){.input-shell{transition:none}}
+
+/* NOVA CLEAN CHAT V4 — compact progress, optional provenance and jump to latest */
+.chat-stage{position:relative;min-height:0;flex:1;display:flex;width:100%}
+.chat-stage>.chat{width:100%;height:100%;min-height:0;flex:1}
+#jumpLatest{position:absolute;right:14px;bottom:13px;z-index:7;display:flex;align-items:center;gap:7px;
+ padding:8px 13px;min-height:40px;border:1px solid #64646b;background:#303035;color:#f0f0f2;
+ border-radius:24px;box-shadow:0 5px 20px #0009;font-size:12px;font-weight:650}
+#jumpLatest[hidden]{display:none!important}
+#jumpLatest:hover{background:#414148}
+.msg.message-processing .message-content{display:flex;gap:9px;align-items:center;color:#bfc0c8;font-size:13px}
+.nova-pulse{width:9px;height:9px;min-width:9px;border-radius:50%;background:#c6c6ce;box-shadow:0 0 0 4px #ffffff0d}
+@media(prefers-reduced-motion:no-preference){.nova-pulse{animation:nova-pulse 1.3s infinite ease-in-out}
+@keyframes nova-pulse{50%{opacity:.3;transform:scale(.75)}}}
+.provenance-disclosure{border:1px solid #38383e;border-radius:12px;padding:8px 11px;margin-top:12px;background:#19191c}
+.provenance-disclosure>summary{cursor:pointer;list-style:none;color:#b5b5bd;font-size:12px;font-weight:550;padding:3px 0}
+.provenance-disclosure>summary::-webkit-details-marker{display:none}
+.provenance-disclosure>summary::before{content:"⌄";display:inline-block;margin-right:9px}
+.provenance-disclosure[open]>summary::before{content:"⌃"}
+.provenance-disclosure .sources,.provenance-disclosure .quality-report{border:0;padding:5px 0 0;margin:6px 0 0}
+.provenance-disclosure .sources a{padding:2px 0}
+.provenance-disclosure .copy-with-sources{margin-top:10px;min-height:34px;font-size:12px;border-radius:10px}
+#freeModelNotice{margin-top:10px;padding:8px 10px;border:1px solid #404047;border-radius:12px;background:#27272c}
+#freeModelNotice[hidden]{display:none!important}
+
+/* NOVA usage report: on-demand only, provider values separated from estimates */
+.usage-details{font-size:13px;line-height:1.5;margin-top:9px;overflow-wrap:anywhere}
+.usage-details .usage-line{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.usage-details .usage-line strong{font-weight:600}
+.usage-details progress{display:block;appearance:auto;width:100%;height:9px;margin:4px 0 11px;accent-color:#a9a9b0}
+.usage-details .usage-note{font-size:12px;color:#aeb0b8;margin:6px 0}
+#usageStatus{min-height:18px}
+
+/* NOVA model advisor — explicit choice, no opaque ranking or automatic switch */
+#modelAdvisorDrawer select{display:block;width:100%;margin:5px 0 12px;min-height:39px}
+#modelAdvisorDrawer .usage-details button{min-height:34px}
+#modelAdvisorDrawer .model-line{border-bottom:1px solid #3c3c42;padding:8px 0}
+#modelAdvisorDrawer .model-line:last-child{border-bottom:0}
+#modelAdvisorDrawer .model-line .hint{margin:4px 0}
+#modelRecommendation{padding:8px 0;min-height:45px}
+
+/* NOVA V4.3 — compact expandable models, touch-safe mobile */
+#advisorCatalog .model-compact{border-bottom:1px solid var(--line);padding:4px 0}
+#advisorCatalog .model-compact:last-child{border-bottom:0}
+#advisorCatalog .model-compact summary{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;list-style:none;min-height:48px;padding:8px 2px;font-size:14px}
+#advisorCatalog .model-compact summary::-webkit-details-marker{display:none}
+#advisorCatalog .model-compact summary .model-kind{font-size:11px;color:var(--mute);flex-shrink:0}
+#advisorCatalog .model-detail{border-left:2px solid #55555b;margin:0 0 10px;padding:5px 0 7px 12px}
+#advisorCatalog .model-detail .hint{font-size:12px;line-height:1.45;margin:6px 0}
+#advisorCatalog .model-detail button{min-height:39px;margin-top:7px}
+#modelSelected{margin:10px 0 2px}
+@media(max-width:440px){#advisorCatalog .model-compact summary{font-size:13px;min-height:44px}}
+</style></head><body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><button id="openNav" type="button" class="icon-btn" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="brandmark" aria-hidden="true">N</span><span class="brandname">NOVA</span></div>
+ <div class="headright"><label class="model-wrap"><select id="model" aria-label="Escolher modelo"><option value="economico">Económico · gpt-oss-120b</option><option value="rapido" selected>DeepSeek Flash</option><option value="principal">DeepSeek V3.2</option><option value="avancado">Qwen3.5</option><option value="premium">Claude Sonnet 5.5 ($)</option><option value="free_auto">Gratuito · automático</option><option value="free_nemotron">Nemotron Ultra · grátis</option><option value="free_gemma">Gemma 4 · grátis</option></select></label><button id="clearBtn" type="button" class="icon-btn" aria-label="Nova conversa" title="Nova conversa">✎</button></div>
+</header>
+<main class="main">
+ <div class="chat-stage"><section id="chat" class="chat" aria-live="polite"><div class="welcome"><h2>Em que posso ajudar?</h2><p>O teu assistente de IA pessoal. Pesquisa, analisa documentos e organiza informação.</p></div></section><button id="jumpLatest" type="button" hidden aria-label="Descer até à mensagem mais recente" title="Ir para a mensagem mais recente">↓ <span>Última mensagem</span></button></div>
+ <div class="composer">
+  <div id="toolsPanel" class="tools-panel" hidden>
+   <div class="tool-heading">Ferramentas <span style="font-size:11px;color:#9d9da5;font-weight:400">Pesquisa e análise</span></div>
+   <div class="tool-grid">
+    <label class="tool-item"><input type="checkbox" id="research" checked> Pesquisa na Web</label>
+    <label class="tool-item"><input type="checkbox" id="deep" checked> Pesquisa aprofundada</label>
+    <label class="tool-item"><input type="checkbox" id="structured"> Análise estruturada</label>
+    <button id="fileQuick" type="button" class="tool-item">Anexar ficheiro</button>
+   </div>
+   <details class="tool-tests"><summary>Diagnósticos</summary><div class="tool-buttons"><button id="searchTest" type="button">Testar pesquisa</button><button id="readTest" type="button">Testar leitura</button><button id="qualityTest" type="button">Autoteste de consistência</button></div></details>
+   <p id="freeModelNotice" class="hint" hidden>Os modelos gratuitos têm limites e podem registar pedidos. Evita enviar dados privados ou documentos sensíveis.</p>
+    <div class="tool-footer"><span>Pesquisa opcional · ver fontes em cada resposta</span><span class="tag" id="fileIndicator">0 ficheiros selecionados</span></div>
+  </div>
+  <div class="input-shell">
+   <div class="compose"><textarea id="question" rows="1" placeholder="Pergunta o que quiseres…" maxlength="7500" aria-label="Mensagem para a NOVA"></textarea></div>
+   <div class="compose-foot"><div class="compose-left"><button id="toolsToggle" type="button" aria-label="Mostrar ferramentas" aria-controls="toolsPanel" aria-expanded="false">+</button><span id="toolsSummary" aria-live="polite">Ferramentas</span></div><button id="send" type="button" class="primary" aria-label="Enviar mensagem" title="Enviar">↑</button></div>
+  </div>
+ </div>
+</main>
+</div>
+<div id="navBackdrop" class="navbg" aria-hidden="true"><nav class="navpanel" aria-label="Navegação NOVA"><div class="row"><h2>NOVA AI</h2><button id="closeNav" class="icon-btn" type="button" aria-label="Fechar menu">×</button></div><button id="fileBtn" class="nav-action" type="button">▤　Ficheiros</button><button id="learningBtn" class="nav-action" type="button">◉　Aprendizagem</button><button id="usageBtn" class="nav-action" type="button">◷　Limites e consumo</button><button id="modelAdvisorBtn" class="nav-action" type="button">▤　Gestor de modelos</button><button id="memoryBtn" class="nav-action" type="button">▣　Memória</button><button id="exportChatBtn" class="nav-action" type="button">↓　Exportar conversa</button><button id="labBtn" class="nav-action" type="button">⌘　Laboratório de código</button><div id="status" class="navstatus">A carregar…</div></nav></div>
+<div id="modelAdvisorDrawer" class="drawerbg"><div class="drawer">
+ <div class="row"><h2>Gestor de modelos</h2><button id="closeModelAdvisor" type="button">Fechar</button></div>
+ <p class="hint">Sugestões calculadas localmente. Não são testes de desempenho nem uma consulta de disponibilidade ou preços atuais. Não executam IA.</p>
+ <div class="entry">
+  <label class="hint" for="advisorTask">Tipo de tarefa</label>
+  <select id="advisorTask"><option value="conversa">Conversa e perguntas gerais</option><option value="pesquisa">Pesquisa</option><option value="analise">Análise aprofundada</option><option value="programacao">Programação</option></select>
+  <label class="hint" for="advisorPriority">Preferência</label>
+  <select id="advisorPriority"><option value="equilibrio">Equilíbrio</option><option value="economia">Menor custo pago configurado</option><option value="gratuito">Gratuito (se apropriado)</option><option value="qualidade">Análise/complexidade (custo superior)</option></select>
+  <label class="row" style="justify-content:flex-start;gap:9px;margin:12px 0"><input id="advisorSensitive" type="checkbox"> Inclui informação privada ou sensível</label>
+  <button id="modelRecommend" type="button">Recomendar modelo</button>
+  <p id="advisorStatus" class="hint" role="status" aria-live="polite"></p>
+  <div id="modelRecommendation" class="usage-details"></div><p id="modelSelected" class="hint" aria-live="polite"></p>
+  <button id="applyRecommendedModel" type="button" disabled>Selecionar para a próxima pergunta</button>
+ </div>
+ <div class="entry"><strong>Modelos configurados</strong><p class="hint">Toque num modelo para ver detalhes e consultar os preços anunciados no catálogo da OpenRouter, sem chamadas à IA.</p>
+ <div id="advisorCatalog" class="usage-details"></div>
+ <p class="hint">A listagem não garante disponibilidade para inferência nem inclui necessariamente custos extra. Sem troca automática.</p></div>
+ </div></div>
+<div id="usageDrawer" class="drawerbg"><div class="drawer">
+ <div class="row"><h2>Limites e consumo</h2><button id="closeUsage" type="button">Fechar</button></div>
+ <p class="hint">Consulta os valores que os fornecedores publicam para as chaves configuradas. A consulta é manual e não utiliza modelos de IA nem faz pesquisas.</p>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><button id="refreshUsage" type="button" class="tiny">Atualizar limites</button><span id="usageChecked" class="hint"></span></div>
+ <p id="usageStatus" class="hint" role="status" aria-live="polite"></p>
+ <div class="entry"><strong>Tavily · pesquisa</strong><div id="tavilyUsage" class="usage-details">Não consultado.</div>
+ <p class="hint">Créditos de pesquisa da conta e da chave são limites diferentes. O saldo é calculado a partir dos valores comunicados pela Tavily.</p></div>
+ <div class="entry"><strong>OpenRouter · modelos</strong><div id="openrouterUsage" class="usage-details">Não consultado.</div>
+ <p class="hint">Os pedidos gratuitos partilham uma quota diária da conta, quando aplicável. Limites individuais de cada modelo podem não estar disponíveis nesta API.</p></div>
+ <div class="entry"><strong>NOVA · controlo local</strong><div id="localUsage" class="usage-details">Não consultado.</div>
+ <p class="hint">O consumo calculado pela NOVA é estimado, não equivale ao saldo real da OpenRouter.</p></div>
+ <p class="hint">Sem atualizações automáticas: os números mudam após novas utilizações. O controlo real de pagamentos deve permanecer ativo nos fornecedores.</p>
+ </div></div>
+ <div id="fileDrawer" class="drawerbg"><div class="drawer"><div class="row"><h2>Ficheiros escolhidos por ti</h2><button id="closeFiles">Fechar</button></div>
+<p class="hint">Seleciona manualmente até 3 ficheiros por pergunta. A NOVA não explora pastas nem altera projetos. Guarda texto extraído no OPPO e envia à OpenRouter apenas excertos selecionados automaticamente a partir da tua pergunta; documentos extensos não são enviados integralmente.</p>
+<div class="entry"><strong>Adicionar ficheiro local</strong><p class="hint">PDF até 30 MB; TXT, MD, JSON, CSV e código UTF-8 até 12 MB · até 8 ficheiros guardados. A NOVA guarda até 800 mil caracteres de texto por ficheiro e envia apenas excertos por pergunta. PDFs: até 150 páginas de texto digital; sem OCR. Originais não são conservados.</p><input id="uploadFile" type="file" accept=".txt,.md,.py,.js,.mjs,.ts,.tsx,.jsx,.json,.csv,.html,.css,.xml,.yaml,.yml,.sh,.sql,.log,.pdf" style="width:100%"><button id="uploadBtn" type="button" style="margin-top:8px">Importar para análise local</button><p id="uploadStatus" class="hint"></p></div>
+<div class="entry"><strong>Ficheiros disponíveis</strong><p class="hint">Marcar implica autorização para enviar excertos ao modelo remoto na próxima pergunta. Não envies credenciais nem segredos.</p><div id="filesList"></div></div>
+<p class="hint">Não são executados ficheiros Python/JS; só há verificação estática de sintaxe. Eliminar remove o texto da lista local, mas não apaga cópias já enviadas a fornecedores nem backups anteriores.</p></div></div>
+<div id="labDrawer" class="drawerbg"><div class="drawer">
+ <div class="row"><h2>Laboratório de código</h2><button id="closeLab" type="button">Fechar</button></div>
+ <p class="hint">Cria pequenos projetos genéricos no OPPO. A NOVA prepara uma proposta (uma chamada paga), mas não executa o código nem acede a pastas externas. Tens de aprovar a criação dos ficheiros.</p>
+ <div class="entry"><strong>Descreve o projeto</strong>
+ <textarea id="labPrompt" rows="5" maxlength="4500" placeholder="Ex.: Cria uma aplicação HTML/CSS/JS para gerir tarefas offline…" style="width:100%;min-height:125px;margin-top:9px"></textarea>
+ <button id="labGenerate" type="button">Preparar proposta (usa IA)</button><p id="labStatus" class="hint" aria-live="polite"></p></div>
+ <div class="entry" id="labProposalBox" hidden><strong>Rever proposta antes de criar ficheiros</strong>
+ <div id="labFileSummary" class="hint"></div><pre id="labPreview" style="max-height:45vh;white-space:pre-wrap;overflow:auto;font-size:12px"></pre>
+ <button id="labApprove" type="button">Aprovar e criar na pasta separada NOVA</button></div>
+ <div class="entry"><div class="row"><strong>Projetos criados</strong><button id="labRefresh" type="button">Atualizar</button></div>
+ <p class="hint">Auditoria gratuita de sintaxe, ficheiros locais e possíveis segredos. Não executa código.</p>
+ <div id="labProjects" aria-live="polite"></div><pre id="labAuditReport" style="white-space:pre-wrap;max-height:32vh;overflow:auto;font-size:12px"></pre></div>
+ <p class="hint">Verificações estáticas de sintaxe não demonstram que um programa funciona. Os ficheiros ficam apenas em data/lab/projects/ da instalação NOVA em execução. Nunca executes código desconhecido sem o rever.</p>
+ </div></div>
+<div id="memoryDrawer" class="drawerbg"><div class="drawer"><div class="row"><h2>Memória permanente</h2><button id="closeMemory">Fechar</button></div><p class="hint">Memórias aprovadas entram no contexto enviado à OpenRouter. Podes adicionar ou eliminar. As sugestões automáticas exigem revisão.</p><input id="memoryText" type="text" maxlength="400" placeholder="Ex.: Responde sempre em português europeu"><button id="saveMemory" style="margin-top:8px">Guardar memória</button><div id="memoryList"></div></div></div>
+<div id="learningDrawer" class="drawerbg"><div class="drawer"><div class="row"><h2>Aprendizagem autónoma</h2><button id="closeLearning">Fechar</button></div><p class="hint">Enquanto o servidor estiver ativo, investiga até dois temas por ciclo, guarda excertos e tenta ler uma página por tema. Não chama OpenRouter; ler uma página não garante que a informação é verdadeira. O Android pode suspender o processo.</p><label class="row" style="justify-content:flex-start"><input id="autoLearn" type="checkbox"> Ativar investigação periódica (0 USD de API)</label><div class="entry"><strong>Temas de investigação</strong><p class="hint">Até 12 temas. Atualização automática aproximadamente a cada 24 h quando o Termux está ativo.</p><input id="topicText" type="text" maxlength="110" placeholder="Ex.: novidades de modelos de IA abertos"><div class="row" style="margin-top:9px;justify-content:flex-start"><button id="addTopic">Adicionar tema</button><button id="learnNow">Investigar agora (até 2 temas)</button></div><div id="topicsList"></div></div><div class="entry"><strong>Sugestões de memória</strong><p class="hint">Quando escreves “lembra-te que…”, a NOVA apresenta uma sugestão. Só é guardada na memória permanente após aprovação.</p><div id="candidatesList"></div></div><div class="entry"><div class="row"><strong>Qualidade e aprendizagem por correções</strong><button id="qualityRefresh" class="tiny" type="button">Atualizar</button></div><p class="hint">Avalia respostas com os botões de polegar no chat. Correções e alertas geram propostas de regras; nenhuma é aplicada sem tua aprovação. Estatísticas locais não provam veracidade.</p><div id="qualityMetrics">A carregar métricas…</div><div class="row" style="justify-content:flex-start"><button id="qualitySelftest" type="button" class="tiny">Autoteste gratuito</button></div><div id="lessonsList"></div></div><div class="entry"><strong>Liberdade temática e transparência</strong>
+<p class="hint">A NOVA não adiciona listas de temas proibidos só por serem controversos. O modelo remoto pode ter limitações próprias. Este diagnóstico identifica apenas recusas comunicadas tecnicamente pelo fornecedor, não interpreta o conteúdo das tuas perguntas.</p>
+<div class="row" style="justify-content:flex-start"><button id="transparencyTest" type="button" class="tiny">Autoteste (0 USD)</button><button id="transparencyRefresh" type="button" class="tiny">Ver estados</button></div>
+<p id="transparencyState" class="hint" aria-live="polite"></p></div>
+<div class="entry"><div class="row"><strong>Conhecimento pesquisado</strong><span id="knowledgeCount" class="tag">0 excertos</span></div><p class="hint">Notas e artigos consultados são datados e podem estar errados ou desatualizados. A NOVA não os confunde com factos verificados.</p><div id="knowledgeList"></div><button class="tiny" id="clearKnowledge">Apagar notas de pesquisa</button></div><p class="hint">A aprendizagem não altera pesos do modelo nem escreve código. Nenhum projeto pessoal é lido automaticamente.</p></div></div>
+<script>
+'use strict';const $=id=>document.getElementById(id);const chat=$('chat');let busy=false;let chosenFiles=new Set();
+const jumpLatest=$('jumpLatest');
+function nearLatest(){return chat.scrollHeight-chat.scrollTop-chat.clientHeight<90}
+function syncJumpLatest(){jumpLatest.hidden=!(chat.scrollHeight>chat.clientHeight+100 && !nearLatest())}
+function goLatest(smooth=false){chat.scrollTo({top:chat.scrollHeight,behavior:smooth?'smooth':'auto'});syncJumpLatest()}
+jumpLatest.addEventListener('click',()=>goLatest(true));
+chat.addEventListener('scroll',syncJumpLatest,{passive:true});
+window.addEventListener('resize',syncJumpLatest);
+async function copyReply(value,button){
+ let ok=false;
+ if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+  try{await navigator.clipboard.writeText(value);ok=true}catch(_){/* Android browsers may deny clipboard access. */}
+ }
+ if(!ok){
+  const field=document.createElement('textarea');field.value=value;field.readOnly=true;
+  field.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.append(field);field.focus();field.select();
+  try{ok=!!document.execCommand('copy')}catch(_){ok=false}finally{field.remove()}
+ }
+ if(!ok){alert('Não foi possível copiar automaticamente. Seleciona o texto da resposta no navegador.');return}
+ button.textContent='✓ Copiado';button.setAttribute('aria-label','Resposta copiada');
+ window.setTimeout(()=>{if(button.isConnected){button.textContent='Copiar resposta';button.setAttribute('aria-label','Copiar resposta da NOVA')}},1800);
+}
+// Render a deliberately restricted subset of Markdown.
+// All model/user input becomes text nodes: no innerHTML, executable HTML, or remote scripts.
+function novaInline(input) {
+  const fragment=document.createDocumentFragment();
+  const text=String(input||'');
+  const token=/(`[^`\n]+`)|(\[([^\]\n]{1,240})\]\((https?:\/\/[^\s)]+)\))|(\*\*([^*\n]+)\*\*)|(__([^_\n]+)__)|(~~([^~\n]+)~~)|(\*([^*\n]+)\*)|(_([^_\n]+)_)/g;
+  let match,last=0;
+  while((match=token.exec(text))!==null){
+    if(match.index>last)fragment.append(document.createTextNode(text.slice(last,match.index)));
+    let element=null;
+    if(match[1]){element=document.createElement('code');element.textContent=match[1].slice(1,-1)}
+    else if(match[2]){
+      const url=match[4];
+      try{const parsed=new URL(url);if(['http:','https:'].includes(parsed.protocol)){
+        element=document.createElement('a');element.href=parsed.href;element.target='_blank';element.rel='noopener noreferrer';element.append(novaInline(match[3]));
+      }}catch(_){/* Treat malformed links as text. */}
+      if(!element)element=document.createTextNode(match[0]);
+    }
+    else if(match[5]||match[7]){element=document.createElement('strong');element.append(novaInline(match[6]||match[8]))}
+    else if(match[9]){element=document.createElement('del');element.append(novaInline(match[10]))}
+    else if(match[11]||match[13]){element=document.createElement('em');element.append(novaInline(match[12]||match[14]))}
+    if(element)fragment.append(element);
+    last=token.lastIndex;
+  }
+  if(last<text.length)fragment.append(document.createTextNode(text.slice(last)));
+  return fragment;
+}
+function novaMarkdown(input){
+  const root=document.createDocumentFragment();
+  const lines=String(input??'').slice(0,100000).replace(/\r\n?/g,'\n').split('\n');
+  const isFence=s=>/^\s*(`{3,}|~{3,})([^`]*)$/.test(s);
+  const isHeading=s=>/^\s{0,3}#{1,5}\s+/.test(s);
+  const isDivider=s=>/^\s{0,3}(?:-{3,}|\*{3,}|_{3,})\s*$/.test(s);
+  const isList=s=>/^\s{0,4}(?:[-*+]\s+|\d{1,3}[.)]\s+)/.test(s);
+  const isQuote=s=>/^\s{0,3}>\s?/.test(s);
+  const isTableSeparator=s=>/^(?:\|?\s*:?-{3,}:?\s*)+(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(s);
+  const splitCells=s=>s.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(v=>v.trim());
+  const boundary=(at)=>{const s=lines[at]||'';return !s.trim()||isFence(s)||isHeading(s)||isDivider(s)||isList(s)||isQuote(s)||
+    (s.includes('|')&&at+1<lines.length&&isTableSeparator(lines[at+1]));};
+  let i=0;
+  while(i<lines.length){
+    const line=lines[i];if(!line.trim()){i++;continue}
+    if(isFence(line)){
+      const opening=line.match(/^\s*(`{3,}|~{3,})([^`]*)$/);
+      const symbol=opening[1][0],length=opening[1].length,lang=(opening[2]||'').trim().slice(0,28);
+      i++;const code=[];
+      while(i<lines.length && !new RegExp('^\\s*'+symbol+'{'+length+',}\\s*$').test(lines[i]))code.push(lines[i++]);
+      if(i<lines.length)i++;
+      const pre=document.createElement('pre');pre.className='md-code-block';
+      const content=document.createElement('code');content.textContent=code.join('\n');if(lang)content.setAttribute('data-language',lang);
+      pre.append(content);root.append(pre);continue;
+    }
+    if(isDivider(line)){root.append(document.createElement('hr'));i++;continue}
+    if(isHeading(line)){
+      const m=line.match(/^\s{0,3}(#{1,5})\s+(.*?)\s*#*\s*$/);
+      const h=document.createElement('h'+Math.min(5,m[1].length+1));h.append(novaInline(m[2]));root.append(h);i++;continue;
+    }
+    if(isQuote(line)){
+      const quote=document.createElement('blockquote');const parts=[];
+      while(i<lines.length && isQuote(lines[i]))parts.push(lines[i++].replace(/^\s{0,3}>\s?/,''));
+      const p=document.createElement('p');p.append(novaInline(parts.join(' ')));quote.append(p);root.append(quote);continue;
+    }
+    if(line.includes('|') && i+1<lines.length && isTableSeparator(lines[i+1])){
+      const heads=splitCells(line);i+=2;
+      const scroll=document.createElement('div');scroll.className='md-table-scroll';
+      const table=document.createElement('table');const thead=document.createElement('thead');const tr=document.createElement('tr');
+      for(const v of heads){const th=document.createElement('th');th.append(novaInline(v));tr.append(th)}
+      thead.append(tr);table.append(thead);const tbody=document.createElement('tbody');
+      while(i<lines.length && lines[i].trim() && lines[i].includes('|') && !isDivider(lines[i])){
+        const row=document.createElement('tr');const cells=splitCells(lines[i++]);
+        for(let k=0;k<heads.length;k++){const td=document.createElement('td');td.append(novaInline(cells[k]||''));row.append(td)}
+        tbody.append(row);
+      }
+      table.append(tbody);scroll.append(table);root.append(scroll);continue;
+    }
+    if(isList(line)){
+      const ordered=/^\s{0,4}\d{1,3}[.)]\s+/.test(line);
+      const list=document.createElement(ordered?'ol':'ul');
+      while(i<lines.length && isList(lines[i]) === true && /^\s{0,4}\d{1,3}[.)]\s+/.test(lines[i])===ordered){
+        const item=document.createElement('li');const content=lines[i++].replace(/^\s{0,4}(?:[-*+]\s+|\d{1,3}[.)]\s+)/,'');
+        const extra=[content];
+        while(i<lines.length && /^\s{2,}\S/.test(lines[i]) && !isList(lines[i]))extra.push(lines[i++].trim());
+        item.append(novaInline(extra.join(' ')));list.append(item);
+      }
+      root.append(list);continue;
+    }
+    const paragraph=[];
+    while(i<lines.length && !boundary(i))paragraph.push(lines[i++].trim());
+    if(!paragraph.length){paragraph.push(lines[i++].trim())}
+    const p=document.createElement('p');p.append(novaInline(paragraph.join(' ')));root.append(p);
+  }
+  return root;
+}
+
+function message(role,text,sources=[],quality=null,chatId=null,feedback=null){
+ const welcome=chat.querySelector('.welcome');if(welcome)welcome.remove();
+ const node=document.createElement('div');node.className='msg '+role;
+ const label=document.createElement('div');label.className='who';label.textContent=role==='user'?'TU':(role==='assistant'?'NOVA':'SISTEMA');
+ const body=document.createElement('div');body.className='message-content';if(role==='assistant')body.append(novaMarkdown(text));else body.textContent=text;node.append(label,body);
+ if(role==='assistant' && (sources.length || (quality && (quality.warnings||[]).length))){
+  const extra=document.createElement('details');extra.className='provenance-disclosure';
+  const summary=document.createElement('summary');summary.textContent='Fontes e verificações';
+  summary.setAttribute('aria-label','Mostrar fontes e verificações desta resposta');extra.append(summary);
+  if(sources.length){
+   const el=document.createElement('div');el.className='sources';
+   el.textContent='Fontes consultadas · '+sources.filter(x=>['read','read_partial'].includes(x.read_status)).length+
+     ' página(s) com texto extraído. Fontes externas não são factos verificados automaticamente.';
+   sources.forEach((source,i)=>{
+    if(!source || typeof source.url!=='string' || !/^https?:\/\//i.test(source.url))return;
+    const a=document.createElement('a');
+    const state=source.read_status==='read'?' · Página lida':(source.read_status==='read_partial'?' · Leitura parcial':(source.read_status==='unavailable'?' · Indisponível':' · Apenas excerto'));
+    a.textContent='['+(i+1)+'] '+(source.title||source.url)+state;a.href=source.url;a.rel='noopener noreferrer';a.target='_blank';el.append(a)
+   });
+   extra.append(el);
+   const withSources=document.createElement('button');withSources.type='button';withSources.className='tiny copy-with-sources';withSources.textContent='Copiar com fontes';
+   const lines=sources.filter(x=>x&&typeof x.url==='string'&&/^https?:\/\//i.test(x.url))
+     .map((x,i)=>'['+(i+1)+'] '+(x.title||'Fonte')+' — '+x.url);
+   withSources.addEventListener('click',()=>copyReply(String(text)+'\n\nFontes:\n'+lines.join('\n'),withSources));
+   extra.append(withSources);
+  }
+  if(quality && ((quality.warnings||[]).length || sources.length)){
+   const q=document.createElement('div');q.className='quality-report';const metrics=quality.metrics||{};
+   const note=document.createElement('p');note.textContent='Verificação mecânica (não valida a verdade). '+(quality.note||'')+
+      ' · '+(metrics.pages_extracted||0)+' página(s) extraída(s).';q.append(note);
+   for(const warning of quality.warnings||[]){const line=document.createElement('p');line.textContent='• '+warning;q.append(line)}
+   extra.append(q);
+  }
+  node.append(extra);
+ }
+ if(role==='assistant' && text!=='A processar…'){
+  const row=document.createElement('div');row.className='copy-actions';
+  const button=document.createElement('button');button.type='button';button.className='copy-answer';
+  button.textContent='Copiar resposta';button.setAttribute('aria-label','Copiar resposta da NOVA');
+  const sourceLines=sources.filter(s=>s && typeof s.url==='string' && /^https?:\/\//.test(s.url)).map((s,i)=>`[${i+1}] ${s.title||'Fonte'} — ${s.url}`);
+  const content=String(text); // Resposta simples; fontes exportáveis no painel opcional.
+  button.addEventListener('click',()=>copyReply(content,button));row.append(button);
+  {
+    const savedId=Number(chatId);const canRate=Number.isSafeInteger(savedId)&&savedId>0;
+    const votes=document.createElement('span');votes.className='rating-actions';votes.setAttribute('aria-label','Avaliar resposta');
+    for(const [rating,label] of [[1,'👍 Útil'],[-1,'👎 Corrigir']]){
+      const vote=document.createElement('button');vote.type='button';vote.textContent=label;
+      vote.setAttribute('aria-pressed',String(feedback?.rating===rating));
+      vote.addEventListener('click',async()=>{
+        if(!canRate)return alert('Esta mensagem não ficou guardada no histórico. Só é possível avaliar respostas guardadas.');
+        let comment='';let propose_rule=false;
+        if(rating===-1){
+          const entered=prompt('O que está errado nesta resposta? A correção fica guardada localmente. Podes deixar vazio.','');
+          if(entered===null)return;
+          comment=entered.trim();
+          if(comment.length>350)return alert('Máximo de 350 caracteres.');
+          if(comment.length>=12)propose_rule=confirm('Propor esta correção como regra de resposta? Só será aplicada depois da tua aprovação em Aprendizagem.');
+        }
+        vote.disabled=true;
+        try{await api('/api/quality/feedback',{chat_id:savedId,rating,comment,propose_rule});
+          for(const other of votes.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===vote));
+          refreshQualityState();
+        }catch(e){alert('Não foi possível avaliar: '+e.message)}finally{vote.disabled=false}
+      });votes.append(vote);
+    }
+    row.append(votes);
+  }
+  node.append(row);
+ }
+ const follow=role==='user'||nearLatest();
+ chat.append(node);
+ if(follow)chat.scrollTop=chat.scrollHeight;
+ syncJumpLatest();return node;
+}
+async function api(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{})});const j=await r.json();if(!r.ok)throw Error(j.error||('Erro HTTP '+r.status));return j}
+async function get(path){const r=await fetch(path);const j=await r.json();if(!r.ok)throw Error(j.error||('Erro HTTP '+r.status));return j}
+function clearChildren(id){$(id).replaceChildren()}
+function entry(parent,text,buttons=[]){const div=document.createElement('div');div.className='entry';const span=document.createElement('div');span.textContent=text;div.append(span);if(buttons.length){const row=document.createElement('div');row.className='row end';row.style.marginTop='7px';buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.className='tiny';b.onclick=fn;row.append(b)});div.append(row)}$(parent).append(div)}
+function renderFiles(files){
+ const parent=$('filesList');parent.replaceChildren();
+ const ids=new Set((files||[]).map(f=>f.id));chosenFiles=new Set([...chosenFiles].filter(i=>ids.has(i)));
+ (files||[]).forEach(f=>{
+  const box=document.createElement('div');box.className='entry';
+  const top=document.createElement('div');top.className='row';
+  const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';
+  const check=document.createElement('input');check.type='checkbox';check.checked=chosenFiles.has(f.id);
+  check.onchange=()=>{if(check.checked){if(chosenFiles.size>=3){check.checked=false;alert('Máximo de 3 ficheiros por pergunta.');return}chosenFiles.add(f.id)}else{chosenFiles.delete(f.id)}setFileIndicator()};
+  const name=document.createElement('span');name.textContent=f.filename+' · '+f.chars+' caracteres';label.append(check,name);
+  const del=document.createElement('button');del.className='tiny';del.textContent='Eliminar';del.onclick=async()=>{if(!confirm('Eliminar texto extraído de '+f.filename+'?'))return;try{const r=await api('/api/files/delete',{id:f.id});chosenFiles.delete(f.id);renderFiles(r.attachments)}catch(e){alert(e.message)}};
+  top.append(label,del);box.append(top);const note=document.createElement('div');note.className='hint';note.textContent=f.notes;box.append(note);parent.append(box);
+ });setFileIndicator()
+}
+function setFileIndicator(){$('fileIndicator').textContent=chosenFiles.size+' ficheiro(s) selecionado(s)';updateToolsSummary()}
+async function refreshFiles(){renderFiles((await get('/api/files')).attachments)}
+function uploadStateLabel(state,fallback){
+ if(!state||state.version!==1)return fallback;
+ if(state.status==='receiving'&&Number.isFinite(state.received)&&Number.isFinite(state.total)&&state.total>0){
+  return 'A importar… '+Math.floor(state.received*100/state.total)+'%';
+ }
+ if(state.status==='ready_to_finish')return 'Ficheiro recebido a 100%. A preparar importação…';
+ if(state.status==='imported')return 'Ficheiro importado. Marca-o para utilizar excertos relevantes numa pergunta.';
+ if(state.status==='cancelled')return 'Envio cancelado. Seleciona novamente o ficheiro se necessário.';
+ if(state.status==='not_active')return 'Sessão indisponível: confirma a lista de ficheiros antes de repetir.';
+ return fallback;
+}
+function b64(array){const bytes=new Uint8Array(array);let parts=[];for(let i=0;i<bytes.length;i+=8192){let t='';for(const v of bytes.subarray(i,i+8192))t+=String.fromCharCode(v);parts.push(t)}return btoa(parts.join(''))}
+$('fileBtn').onclick=async()=>{$('fileDrawer').classList.add('open');try{await refreshFiles()}catch(e){alert(e.message)}};
+$('fileQuick').onclick=()=>$('fileBtn').click();$('closeFiles').onclick=()=>$('fileDrawer').classList.remove('open');
+$('uploadBtn').onclick=async()=>{
+ const f=$('uploadFile').files?.[0];if(!f)return alert('Seleciona um ficheiro.');
+ const isPdf=f.name.toLowerCase().endsWith('.pdf');const max=isPdf?30000000:12000000;if(f.size>max)return alert('Limite: '+(isPdf?'30 MB para PDF':'12 MB para texto e código')+'.');
+ const btn=$('uploadBtn');btn.disabled=true;$('uploadStatus').textContent='A extrair texto localmente…';
+ let uploadId=null;let finishAttempted=false;
+ try{
+  const init=await api('/api/files/upload/start',{filename:f.name,size:f.size});
+  uploadId=init.upload_id;const block=init.chunk_bytes||262144;
+  $('uploadStatus').textContent=uploadStateLabel(init.upload_state,'A iniciar importação…');
+  for(let offset=0;offset<f.size;offset+=block){
+   const part=b64(await f.slice(offset,Math.min(f.size,offset+block)).arrayBuffer());
+   const progress=await api('/api/files/upload/chunk',{upload_id:uploadId,offset,content_b64:part});
+   $('uploadStatus').textContent=uploadStateLabel(progress.upload_state,'A importar… '+Math.floor(progress.received*100/f.size)+'%');
+  }
+  $('uploadStatus').textContent='A extrair e indexar o texto…';
+  finishAttempted=true;
+  const r=await api('/api/files/upload/finish',{upload_id:uploadId});uploadId=null;
+  renderFiles(r.attachments);
+  $('uploadStatus').textContent=uploadStateLabel(r.upload_state,'Ficheiro importado. Marca-o para utilizar excertos relevantes numa pergunta.');
+  $('uploadFile').value='';
+ }catch(e){
+  $('uploadStatus').textContent=finishAttempted
+   ?'Não foi possível confirmar o resultado. Confirma a lista de ficheiros antes de tentar novamente. Detalhe: '+e.message
+   :'Erro: '+e.message;
+ }
+ finally{if(uploadId){try{await api('/api/files/upload/cancel',{upload_id:uploadId})}catch(e){}}btn.disabled=false}
+};
+function renderMemory(items){clearChildren('memoryList');(items||[]).forEach(m=>entry('memoryList',m.content,[['Eliminar',async()=>{if(!confirm('Eliminar memória?'))return;try{renderMemory((await api('/api/memory/delete',{id:m.id})).memories)}catch(e){alert(e.message)}}]]))}
+function renderLearning(d){$('autoLearn').checked=!!d.enabled;clearChildren('topicsList');(d.topics||[]).forEach(t=>entry('topicsList',t.topic+' · '+(t.last_run?'atualização '+t.last_run.substring(0,16).replace('T',' ')+' UTC':'ainda não pesquisado')+(t.last_error?' · Erro: '+t.last_error:''),[['Eliminar',async()=>{try{await api('/api/learning/topic/delete',{id:t.id});await refreshLearning()}catch(e){alert(e.message)}}]]));clearChildren('candidatesList');(d.candidates||[]).forEach(c=>entry('candidatesList',c.content,[['Aprovar',async()=>{try{const r=await api('/api/learning/memory/approve',{id:c.id});renderMemory(r.memories);await refreshLearning()}catch(e){alert(e.message)}}],['Rejeitar',async()=>{try{await api('/api/learning/memory/reject',{id:c.id});await refreshLearning()}catch(e){alert(e.message)}}]]));$('knowledgeCount').textContent=d.knowledge_count+' notas';clearChildren('knowledgeList');(d.recent_knowledge||[]).forEach(k=>{const box=document.createElement('div');box.className='entry resource';const name=document.createElement('div');name.textContent=k.topic+' · '+k.fetched_at.substring(0,10)+(k.read_at?' · Página consultada':' · Excerto');name.className='hint';const a=document.createElement('a');a.href=k.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=k.title;box.append(name,a);$('knowledgeList').append(box)})}
+async function refreshLearning(){renderLearning(await get('/api/learning/state'));await refreshQualityState()}
+async function refreshQualityState(){
+ try{
+  const r=await get('/api/quality/state');const m=r.metrics||{};
+  $('qualityMetrics').textContent='Respostas avaliadas mecanicamente (até 100): '+(m.assessed_responses||0)+'\nAlertas mecânicos: '+(m.mechanical_alerts||0)+'\nAvaliações: '+(m.rated_responses||0)+' · Úteis: '+(m.helpful||0)+' · A corrigir: '+(m.needs_correction||0)+'\nRegras aprovadas: '+(m.approved_rules||0)+' · Pendentes: '+(m.pending_rules||0);
+  clearChildren('lessonsList');
+  for(const item of r.lessons||[]){
+   const actions=[];
+   if(item.status==='pending'){
+    actions.push(['Aprovar',async()=>{if(!confirm('Usar esta regra em conversas futuras? O texto será enviado ao modelo remoto nas perguntas.'))return;try{await api('/api/quality/lesson',{id:item.id,action:'approve'});await refreshQualityState()}catch(e){alert(e.message)}}]);
+    actions.push(['Rejeitar',async()=>{try{await api('/api/quality/lesson',{id:item.id,action:'reject'});await refreshQualityState()}catch(e){alert(e.message)}}]);
+   }else if(item.status==='approved'){
+    actions.push(['Desativar',async()=>{try{await api('/api/quality/lesson',{id:item.id,action:'remove'});await refreshQualityState()}catch(e){alert(e.message)}}]);
+   }
+   entry('lessonsList', (item.status==='approved'?'APROVADA':'PENDENTE')+' · '+item.title+' · ocorrências: '+item.occurrences+'\n'+item.instruction,actions);
+  }
+ }catch(e){$('qualityMetrics').textContent='Diagnóstico indisponível: '+e.message}
+}
+$('qualityRefresh').onclick=refreshQualityState;
+$('qualitySelftest').onclick=async()=>{try{const r=await get('/api/quality/test');alert('Autoteste local: '+r.passed+'/'+r.total+' · Custo OpenRouter: '+r.cost_usd+' USD')}catch(e){alert('Erro: '+e.message)}};
+$('transparencyTest').onclick=async()=>{const b=$('transparencyTest');b.disabled=true;try{const r=await get('/api/transparency/test');$('transparencyState').textContent='Autoteste local: '+r.passed+'/'+r.total+' · custo de API: '+r.cost_usd+' USD. '+r.note}catch(e){$('transparencyState').textContent='Erro: '+e.message}finally{b.disabled=false}};
+$('transparencyRefresh').onclick=async()=>{const b=$('transparencyRefresh');b.disabled=true;try{const r=await get('/api/transparency/state');$('transparencyState').textContent='Eventos recentes: '+(Object.entries(r.counts||{}).map(([k,v])=>k+'='+v).join(' · ')||'nenhum')+'. '+r.note}catch(e){$('transparencyState').textContent='Erro: '+e.message}finally{b.disabled=false}};
+async function load(){try{const s=await get('/api/state');(s.messages||[]).forEach(m=>message(m.role,m.content,m.sources||[],m.quality||null,m.id||null,m.feedback||null));renderMemory(s.memories);renderFiles(s.attachments||[]);renderLearning({enabled:s.auto_learning,topics:s.learning_topics,candidates:s.memory_candidates,knowledge_count:s.knowledge_count,recent_knowledge:s.recent_knowledge});refreshQualityState();$('status').textContent=(s.configured?'● Chave configurada':'○ Falta chave OpenRouter')+' · consumo local estimado '+Number(s.monthly_estimate_usd).toFixed(3)+' USD / '+s.internal_cap_usd+' USD'}catch(e){$('status').textContent='Erro: '+e.message}}
+// UI-only receipt: a lost HTTP response cannot confirm whether an inference
+// was charged or saved. No automatic retry, state store, or paid diagnostic.
+function chatDeliveryReceipt(response){
+ if(response && Number.isSafeInteger(Number(response.chat_id)) && Number(response.chat_id)>0)
+  return {version:1,status:'committed',reason_code:'chat_id_confirmed',
+          allowed_actions:['read_history'],source:'api_chat_response',cost_usd:response.cost_usd??null};
+ if(response)
+  return {version:1,status:'response_received',reason_code:'no_persisted_chat_id',
+          allowed_actions:['read_history'],source:'api_chat_response',cost_usd:response.cost_usd??null};
+ return {version:1,status:'unknown',reason_code:'reply_unconfirmed',
+         allowed_actions:['inspect_history'],source:'client_transport',cost_usd:null};
+}
+function showChatDeliveryUnknown(error){
+ const receipt=chatDeliveryReceipt(null);
+ const detail=error instanceof Error?error.message:String(error);
+ const node=message('system','Não foi possível confirmar o resultado deste envio: '+detail+
+   '. A operação pode ter sido processada e cobrada. A NOVA não repetiu o pedido. Verifica o histórico antes de voltar a enviar.');
+ node.dataset.chatDeliveryState=receipt.status;
+ node.dataset.reasonCode=receipt.reason_code;
+ const button=document.createElement('button');button.type='button';button.className='tiny';
+ button.textContent='Consultar histórico (sem nova chamada ao modelo)';
+ button.setAttribute('aria-label','Consultar o histórico sem reenviar a pergunta');
+ const result=document.createElement('div');result.className='hint';result.setAttribute('role','status');
+ button.addEventListener('click',async()=>{
+  button.disabled=true;result.textContent='A consultar apenas o histórico local…';
+  try{
+   const state=await get('/api/state');
+   const records=Array.isArray(state.messages)?state.messages:[];
+   const last=records.filter(x=>x.role==='assistant').slice(-2);
+   if(last.length){
+    const entries=last.map(x=>'Resposta guardada #'+String(x.id||'?')+': '+String(x.content||'').slice(0,260)).join(' | ');
+    result.textContent='Histórico disponível. '+entries+' — Isto não prova que correspondam à tentativa perdida.';
+   }else{
+    result.textContent='Não há respostas guardadas na amostra de histórico. O resultado deste envio continua desconhecido.';
+   }
+  }catch(e){result.textContent='Não foi possível consultar o histórico: '+e.message+'. O estado do envio permanece desconhecido.'}
+  finally{button.disabled=false}
+ });
+ node.append(button,result);
+ return receipt;
+}
+async function send(){
+ if(busy)return;
+ const text=$('question').value.trim();if(!text)return;
+ busy=true;$('send').disabled=true;$('question').value='';resizeComposer();
+ message('user',text);
+ const wait=message('assistant','A processar…');
+ wait.classList.add('message-processing');
+ const pulse=document.createElement('span');pulse.className='nova-pulse';pulse.setAttribute('aria-hidden','true');
+ const progressText=document.createElement('span');progressText.textContent='A preparar a resposta…';
+ wait.querySelector('.message-content').replaceChildren(pulse,progressText);
+ try{
+  let response;
+  try{
+   response=await api('/api/chat',{message:text,model:$('model').value,research:$('research').checked,deep:$('deep').checked,structured:$('structured').checked,attachment_ids:[...chosenFiles]});
+  }catch(e){
+   wait.remove();
+   // The outcome can be uncertain even if the provider was already charged.
+   // Never turn this notice into an assistant answer or automatically retry.
+   showChatDeliveryUnknown(e);
+   return;
+  }
+  wait.remove();
+  const delivery=chatDeliveryReceipt(response);
+  const saved=message('assistant',response.answer,response.sources||[],response.quality||null,response.chat_id||null);
+  saved.dataset.chatDeliveryState=delivery.status;
+  saved.dataset.reasonCode=delivery.reason_code;
+  $('status').textContent='● Chave configurada · consumo local estimado '+Number(response.month_spend_estimate_usd).toFixed(3)+' USD / 10 USD';
+  chosenFiles.clear();
+  try{await refreshFiles();await refreshLearning()}
+  catch(e){$('status').textContent='Resposta recebida; atualização dos painéis falhou: '+e.message}
+ }finally{busy=false;$('send').disabled=false;$('question').focus()}
+}
+$('research').onchange=()=>{$('deep').disabled=!$('research').checked};$('send').onclick=send;$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('searchTest').onclick=async()=>{const b=$('searchTest');b.disabled=true;try{const r=await get('/api/search/test');message('assistant',r.ok?`DuckDuckGo: ${r.result_count} resultados via ${r.engine}.`:('Pesquisa indisponível: '+r.error),r.results||[])}catch(e){alert(e.message)}finally{b.disabled=false}};
+$('qualityTest').onclick=async()=>{const b=$('qualityTest');b.disabled=true;try{const r=await get('/api/intelligence/test');message('assistant',`Autoteste local de consistência: ${r.passed}/${r.total} verificações ${r.ok?'aprovadas':'com falhas'}. Custo OpenRouter: 0 USD.\n${r.note}`)}catch(e){message('assistant','Erro no autoteste: '+e.message)}finally{b.disabled=false}};
+$('readTest').onclick=async()=>{const b=$('readTest');b.disabled=true;b.textContent='A testar…';try{const r=await get('/api/research/test');message('assistant',r.ok?`Leitura: ${r.pages_read} página(s) de ${r.result_count} resultados (${r.pages_partial||0} parcial/is, ${r.pages_attempted||0} tentativas). ${r.pages_read?'Texto extraído sem API paga; leituras parciais identificadas.':'Pesquisa funciona, mas nenhuma página abriu.'}`:'Pesquisa falhou: '+r.search_error,r.sources||[]);if(r.sources&&r.sources.some(s=>s.read_error)){message('assistant',r.sources.filter(s=>s.read_error).map(s=>s.title+': '+s.read_error).join('\n'))}}catch(e){message('assistant','Falha no teste: '+e.message)}finally{b.disabled=false;b.textContent='Testar leitura'}};
+$('memoryBtn').onclick=()=>$('memoryDrawer').classList.add('open');$('closeMemory').onclick=()=>$('memoryDrawer').classList.remove('open');$('learningBtn').onclick=async()=>{$('learningDrawer').classList.add('open');try{await refreshLearning()}catch(e){alert(e.message)}};$('closeLearning').onclick=()=>$('learningDrawer').classList.remove('open');
+$('saveMemory').onclick=async()=>{const value=$('memoryText').value.trim();if(!value)return;try{const r=await api('/api/memory',{content:value});renderMemory(r.memories);$('memoryText').value=''}catch(e){alert(e.message)}};
+$('autoLearn').onchange=async e=>{try{await api('/api/learning/toggle',{enabled:e.target.checked});await refreshLearning()}catch(err){alert(err.message);await refreshLearning()}};
+$('addTopic').onclick=async()=>{const topic=$('topicText').value.trim();if(!topic)return;try{await api('/api/learning/topic',{topic});$('topicText').value='';await refreshLearning()}catch(e){alert(e.message)}};
+$('learnNow').onclick=async()=>{const b=$('learnNow');b.disabled=true;b.textContent='A investigar…';try{const r=await api('/api/learning/run',{});alert(r.updated.length?r.updated.map(x=>`${x.topic}: ${x.results} resultados, ${x.pages_read||0} página(s) lida(s)${x.error?' ('+x.error+')':''}`).join('\n'):'Não existem temas por atualizar.');await refreshLearning()}catch(e){alert(e.message)}finally{b.disabled=false;b.textContent='Investigar agora (até 2 temas)'}};
+$('clearKnowledge').onclick=async()=>{if(!confirm('Apagar todas as notas de pesquisa? As memórias ficam preservadas.'))return;try{await api('/api/learning/knowledge/clear',{});await refreshLearning()}catch(e){alert(e.message)}};
+$('clearBtn').onclick=async()=>{if(!confirm('Eliminar o histórico da conversa? As memórias e as notas pesquisadas permanecem.'))return;try{await api('/api/chat/clear',{});location.reload()}catch(e){alert(e.message)}};
+
+// Interface monocromática: apenas estado local de apresentação. Sem novas chamadas ao servidor.
+const storedWeb=localStorage.getItem('nova_web_on');$('research').checked=storedWeb===null?true:storedWeb==='1';$('deep').disabled=!$('research').checked;
+const toolsToggle=$('toolsToggle');const toolsPanel=$('toolsPanel');const navBackdrop=$('navBackdrop');
+function setToolsOpen(open){toolsPanel.hidden=!open;toolsToggle.setAttribute('aria-expanded',String(open));toolsToggle.setAttribute('aria-label',open?'Ocultar ferramentas':'Mostrar ferramentas')}
+toolsToggle.addEventListener('click',()=>setToolsOpen(toolsPanel.hidden));
+function setNavOpen(open){navBackdrop.classList.toggle('open',open);navBackdrop.setAttribute('aria-hidden',String(!open));$('openNav').setAttribute('aria-expanded',String(open));if(open)$('closeNav').focus();else $('openNav').focus()}
+$('openNav').addEventListener('click',()=>setNavOpen(true));$('closeNav').addEventListener('click',()=>setNavOpen(false));
+navBackdrop.addEventListener('click',e=>{if(e.target===navBackdrop)setNavOpen(false)});
+for(const id of ['fileBtn','learningBtn','memoryBtn','labBtn'])$(id).addEventListener('click',()=>setNavOpen(false));
+for(const id of ['fileDrawer','memoryDrawer','learningDrawer','labDrawer','usageDrawer','modelAdvisorDrawer'])$(id).addEventListener('click',e=>{if(e.target.id===id)e.target.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setToolsOpen(false);if(navBackdrop.classList.contains('open'))setNavOpen(false);for(const id of ['fileDrawer','memoryDrawer','learningDrawer','labDrawer','usageDrawer','modelAdvisorDrawer'])$(id).classList.remove('open')}});
+function resizeComposer(){const t=$('question');t.style.height='auto';const max=Math.min(window.innerHeight*.39,230);t.style.height=Math.min(t.scrollHeight,Math.max(90,max))+'px'}
+$('question').addEventListener('input',resizeComposer);window.addEventListener('resize',resizeComposer);resizeComposer();
+function updateFreeModelNotice(){
+ const free=$('model').value.startsWith('free_');
+ $('freeModelNotice').hidden=!free;
+ $('model').title=free?'Gratuito: limites e privacidade definidos pelo fornecedor':'Escolher modelo';
+}
+$('model').addEventListener('change',()=>{updateFreeModelNotice();updateToolsSummary()});
+updateFreeModelNotice();
+function updateToolsSummary(){const names=[];if($('model').value.startsWith('free_'))names.push('Grátis · ver privacidade');if($('research').checked)names.push('Pesquisa');if($('structured').checked)names.push('Análise');if(chosenFiles.size)names.push(chosenFiles.size+' ficheiro(s)');$('toolsSummary').textContent=names.length?names.join(' · '):'Ferramentas'}
+$('research').addEventListener('change',()=>{localStorage.setItem('nova_web_on',$('research').checked?'1':'0');updateToolsSummary()});$('structured').addEventListener('change',updateToolsSummary);
+// No teclado físico Enter envia; em Android Enter cria nova linha para escrita mais cómoda.
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&window.matchMedia('(pointer: fine)').matches){e.preventDefault();send()}};
+
+$('labBtn').onclick=()=>{$('labDrawer').classList.add('open');refreshLabProjects()};$('closeLab').onclick=()=>$('labDrawer').classList.remove('open');
+let currentLab=null;
+let selectedAuditProject=null;
+async function refreshLabProjects(){
+ const root=$('labProjects');root.replaceChildren();
+ try{
+  const r=await get('/api/lab');
+  if(!r.projects||!r.projects.length){root.textContent='Ainda não existem projetos aprovados.';return}
+  for(const p of r.projects){
+   entry('labProjects',p.id+' · '+p.created_at,[
+    ['Verificar projeto',()=>runLabAudit(p.id)],
+    ['Propor correção (IA paga)',()=>improveLab(p.id)]
+   ]);
+  }
+ }catch(e){root.textContent='Erro: '+e.message}
+}
+async function runLabAudit(id){
+ selectedAuditProject=id;$('labAuditReport').textContent='A analisar os ficheiros locais…';
+ try{
+  const r=await api('/api/lab/audit',{project_id:id});
+  const lines=[r.project_id,'Ficheiros: '+r.files.map(f=>f.path).join(', '),
+  'Erros: '+r.counts.error+' · Avisos: '+r.counts.warning+' · Informação: '+r.counts.info,
+  'Execução: '+r.execution,...r.issues.map(x=>'['+x.level+'] '+x.path+': '+x.detail)];
+  $('labAuditReport').textContent=lines.join('\n');
+ }catch(e){$('labAuditReport').textContent='Erro: '+e.message}
+}
+async function improveLab(id){
+ if(!confirm('Enviar o código deste projeto à OpenRouter para criar uma PROPOSTA de melhoria?\n\nPode ter custo de tokens. A NOVA não executará código nem modificará o original.'))return;
+ $('labStatus').textContent='A preparar proposta com IA…';
+ try{
+  const r=await api('/api/lab/improve',{project_id:id,model:$('model').value,approved_to_send:true});
+  currentLab=r.proposal.id;
+  $('labFileSummary').textContent=r.proposal.files.map(x=>x.path+' ('+x.chars+' caracteres)').join(' · ');
+  const full=await api('/api/lab/proposal',{id:currentLab});
+  $('labPreview').textContent=full.files.map(f=>'══ '+f.path+' ══\n'+f.content).join('\n\n').slice(0,130000);
+  $('labProposalBox').hidden=false;
+  $('labStatus').textContent='Proposta de melhoria pendente de aprovação. Estimativa: '+Number(r.cost_usd).toFixed(5)+' USD. O projeto original não foi alterado.';
+ }catch(e){$('labStatus').textContent='Erro: '+e.message}
+}
+$('labRefresh').onclick=refreshLabProjects;
+
+$('labGenerate').onclick=async()=>{
+ const prompt=$('labPrompt').value.trim();if(prompt.length<12)return alert('Descreve o projeto com pelo menos 12 caracteres.');
+ $('labGenerate').disabled=true;$('labStatus').textContent='A preparar proposta com o modelo remoto…';$('labProposalBox').hidden=true;
+ try{const r=await api('/api/lab/propose',{prompt,model:$('model').value});currentLab=r.proposal.id;
+  $('labFileSummary').textContent=r.proposal.files.map(x=>x.path+' ('+x.chars+' caracteres)').join(' · ');
+  const full=await api('/api/lab/proposal',{id:currentLab});
+  $('labPreview').textContent=full.files.map(f=>'══ '+f.path+' ══\n'+f.content).join('\n\n').slice(0,130000);
+  $('labProposalBox').hidden=false;
+  $('labStatus').textContent='Proposta preparada. Verifica o conteúdo e aprova apenas se estiver correto. Custo estimado: '+Number(r.cost_usd).toFixed(5)+' USD.';
+ }catch(e){$('labStatus').textContent='Erro: '+e.message}finally{$('labGenerate').disabled=false}
+};
+$('labApprove').onclick=async()=>{
+ if(!currentLab)return;
+ if(!confirm('Criar estes ficheiros apenas na pasta própria da NOVA? Não serão executados.'))return;
+ $('labApprove').disabled=true;
+ try{const r=await api('/api/lab/apply',{id:currentLab,approved:true});
+  $('labStatus').textContent='Criado em '+r.path+' · '+r.checks.map(x=>x.path+': '+x.status).join('; ');
+  $('labProposalBox').hidden=true;currentLab=null;await refreshLabProjects();
+ }catch(e){$('labStatus').textContent='Erro: '+e.message}finally{$('labApprove').disabled=false}
+};
+
+function usageNumber(value){
+ return typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;
+}
+function usageFmt(value,unit=''){
+ const v=usageNumber(value);
+ return v===null?'Não disponível':(Number.isInteger(v)?String(v):v.toFixed(3).replace(/0+$/,'').replace(/\.$/,''))+(unit?' '+unit:'');
+}
+function usageRow(root,label,value){
+ const row=document.createElement('div');row.className='usage-line';
+ const name=document.createElement('span');name.textContent=label;
+ const val=document.createElement('strong');val.textContent=value;row.append(name,val);root.append(row);
+}
+function usageNote(root,message){
+ const p=document.createElement('p');p.className='usage-note';p.textContent=message;root.append(p);
+}
+function usageMeter(root,used,limit,title){
+ const u=usageNumber(used),l=usageNumber(limit);
+ if(u===null||l===null||l===0)return;
+ const progress=document.createElement('progress');
+ progress.max=l;progress.value=Math.min(u,l);
+ progress.setAttribute('aria-label',title);
+ root.append(progress);
+}
+function showUsageUnavailable(root,state){
+ if(state?.status==='not_configured'){
+  usageNote(root,'A chave deste fornecedor ainda não está configurada.');
+ }else if(state?.status==='offline'){
+  usageNote(root,'Modo offline: não foram consultados os fornecedores.');
+ }else{
+  usageNote(root,'Não foi possível confirmar os limites neste momento'+
+    (state?.error?' ('+state.error+')':'')+'. Nenhum valor foi inventado.');
+ }
+}
+function renderUsageLimits(result){
+ $('usageChecked').textContent=result.checked_at_utc?(result.cached?'Última consulta (em cache): ':'Consulta: ')+String(result.checked_at_utc).replace('T',' ').slice(0,19)+' UTC':'';
+ const t=$('tavilyUsage'),o=$('openrouterUsage'),l=$('localUsage');
+ t.replaceChildren();o.replaceChildren();l.replaceChildren();
+ const tv=result.tavily||{};
+ if(tv.status==='ok'&&tv.account){
+  if(tv.account.plan)usageRow(t,'Plano',tv.account.plan);
+  usageRow(t,'Conta · créditos usados',usageFmt(tv.account.used_credits));
+  usageRow(t,'Conta · limite',usageFmt(tv.account.limit_credits));
+  usageRow(t,'Conta · restantes',usageFmt(tv.account.remaining_credits));
+  usageMeter(t,tv.account.used_credits,tv.account.limit_credits,'Créditos Tavily da conta');
+  if(tv.key){
+   usageRow(t,'Chave · usados',usageFmt(tv.key.used_credits));
+   usageRow(t,'Chave · limite',tv.key.limit_status==='not_set'?'Sem teto próprio da chave':usageFmt(tv.key.limit_credits));
+   usageRow(t,'Chave · restantes',tv.key.limit_status==='not_set'?'Aplicam-se os limites da conta':usageFmt(tv.key.remaining_credits));
+   usageMeter(t,tv.key.used_credits,tv.key.limit_credits,'Créditos Tavily da chave');
+  }
+  usageNote(t,'Os saldos reportados pela Tavily podem ser atualizados com atraso; confirma no painel do fornecedor.');
+  if(usageNumber(tv.account.paygo_usage)>0)
+   usageNote(t,'A Tavily reporta utilização pay-as-you-go. Confirma pagamentos no painel do fornecedor.');
+ }else showUsageUnavailable(t,tv);
+ const or=result.openrouter||{};
+ if(or.status==='ok'&&or.key){
+  usageRow(o,'Chave · usado este mês',usageFmt(or.key.monthly_used_usd,'USD'));
+  usageRow(o,'Chave · limite financeiro',or.key.limit_status==='no_key_cap'?'Sem teto próprio da chave':usageFmt(or.key.spend_limit_usd,'USD'));
+  usageRow(o,'Chave · disponível',or.key.limit_status==='no_key_cap'?'Não é o saldo da conta':usageFmt(or.key.spend_remaining_usd,'USD'));
+  if(or.key.effective_budget)usageRow(o,'Orçamento efetivo · restante',usageFmt(or.key.effective_budget.remaining_usd,'USD'));
+  usageNote(o,'Sem limite na chave não significa créditos ilimitados. A chave não indica necessariamente o saldo da conta OpenRouter.');
+  const free=or.free_models;
+  if(free){
+   usageRow(o,'Pedidos gratuitos · hoje',usageFmt(free.used));
+   usageRow(o,'Pedidos gratuitos · limite diário',usageFmt(free.limit));
+   usageRow(o,'Pedidos gratuitos · restantes',usageFmt(free.remaining));
+   usageMeter(o,free.used,free.limit,'Pedidos gratuitos da OpenRouter');
+  }else usageNote(o,'A OpenRouter não comunicou o contador diário de pedidos gratuitos nesta resposta.');
+ }else showUsageUnavailable(o,or);
+ const loc=result.local||{};
+ if(loc.status==='offline')showUsageUnavailable(l,loc);
+ else{
+  usageRow(l,'Estimativa mensal',usageFmt(loc.monthly_estimate_usd,'USD'));
+  usageRow(l,'Limite de segurança local',usageFmt(loc.internal_cap_usd,'USD'));
+  usageMeter(l,loc.monthly_estimate_usd,loc.internal_cap_usd,'Estimativa mensal NOVA');
+ }
+}
+async function refreshUsageLimits(){
+ const button=$('refreshUsage');button.disabled=true;
+ $('usageStatus').textContent='A consultar Tavily e OpenRouter (sem inferência)…';
+ try{
+  const report=await get('/api/usage/limits');
+  renderUsageLimits(report);
+  $('usageStatus').textContent=report.cached?
+    'A mostrar a última consulta. Nova verificação disponível após o intervalo de proteção de quotas.':
+    'Consulta concluída. Valores oficiais quando disponibilizados; estimativa NOVA identificada separadamente.';
+ }catch(e){$('usageStatus').textContent='Não foi possível consultar os limites: '+e.message}
+ finally{button.disabled=false}
+}
+$('usageBtn').onclick=()=>{
+ $('navBackdrop').classList.remove('open');
+ $('usageDrawer').classList.add('open');
+ refreshUsageLimits();
+};
+$('closeUsage').onclick=()=>$('usageDrawer').classList.remove('open');
+$('refreshUsage').onclick=refreshUsageLimits;
+
+
+
+let adviserModelKey=null, adviserSequence=0;
+function advisorText(parent,content,cls=''){
+ const p=document.createElement('p');if(cls)p.className=cls;
+ p.textContent=String(content);parent.append(p);return p;
+}
+function advisorSelection(){
+ const option=Array.from($('model').options).find(o=>o.selected);
+ $('modelSelected').textContent='Modelo atualmente selecionado: '+(option?.textContent||'desconhecido');
+}
+function invalidateAdvisor(){
+ adviserSequence++;adviserModelKey=null;
+ $('applyRecommendedModel').disabled=true;
+ $('modelRecommendation').replaceChildren();
+ $('advisorStatus').textContent='Critérios alterados. Atualiza a recomendação antes de selecionar.';
+}
+for(const id of ['advisorTask','advisorPriority','advisorSensitive'])
+ $(id).addEventListener('change',invalidateAdvisor);
+function addCatalogDetails(container,item){
+ const live=document.createElement('div');container.append(live);
+ const check=document.createElement('button');check.type='button';check.className='tiny';
+ check.textContent='Consultar preço no catálogo OpenRouter';
+ container.append(check);
+ check.addEventListener('click',async()=>{
+  check.disabled=true;live.replaceChildren();
+  advisorText(live,'A consultar catálogo, sem inferência…','hint');
+  try{
+   const value=await get('/api/models/live?key='+encodeURIComponent(item.key));
+   live.replaceChildren();
+   if(value.status==='catalog_listed'){
+    advisorText(live,'Listado no catálogo (não garante disponibilidade real).','hint');
+    if(value.checked_at_utc)advisorText(live,'Consultado: '+value.checked_at_utc,'hint');
+    const pr=value.pricing||{};
+    advisorText(live,'Entrada: '+usageFmt(pr.input_usd_per_million,'USD/1M')+
+      ' · saída: '+usageFmt(pr.output_usd_per_million,'USD/1M'),'hint');
+    if(pr.request_usd!==null&&pr.request_usd!==undefined)
+      advisorText(live,'Custo fixo por pedido: '+usageFmt(pr.request_usd,'USD'),'hint');
+    if(value.context_length)advisorText(live,'Contexto anunciado: '+value.context_length+' tokens','hint');
+    if(item.free&&(pr.input_usd_per_million>0||pr.output_usd_per_million>0))
+      advisorText(live,'AVISO: há preço positivo no catálogo para este modelo configurado como gratuito.','hint');
+   }else if(value.status==='dynamic_router'){
+    advisorText(live,'Roteador dinâmico; não corresponde a um modelo único.','hint');
+   }else if(value.status==='offline'){
+    advisorText(live,'Consulta desativada no modo offline.','hint');
+   }else{
+    advisorText(live,'Preço e disponibilidade não confirmados nesta consulta.','hint');
+   }
+  }catch(e){live.replaceChildren();advisorText(live,'Falha de consulta: '+e.message,'hint')}
+  finally{check.disabled=false}
+ });
+}
+function showAdvisor(response){
+ const models=Array.isArray(response?.catalog?.models)?response.catalog.models:[];
+ const advice=response?.advice||{};
+ const result=$('modelRecommendation'),catalog=$('advisorCatalog');
+ result.replaceChildren();catalog.replaceChildren();
+ const proposed=models.find(x=>x.key===advice.recommended_key);
+ adviserModelKey=proposed?proposed.key:null;
+ if(proposed){
+  advisorText(result,'Sugestão: '+proposed.name);
+  advisorText(result,proposed.description,'hint');
+  advisorText(result,advice.note||'É apenas uma sugestão local.','hint');
+  if(advice.warning)advisorText(result,advice.warning,'hint');
+ }else advisorText(result,'Não foi possível obter uma recomendação.','hint');
+ $('applyRecommendedModel').disabled=!adviserModelKey;
+ advisorSelection();
+ for(const item of models){
+  const card=document.createElement('details');card.className='model-compact';
+  const title=document.createElement('summary'),name=document.createElement('span');
+  const kind=document.createElement('span');kind.className='model-kind';
+  name.textContent=String(item.name||item.key);
+  kind.textContent=($('model').value===item.key?'Em uso · ':'')+(item.free?'Grátis':'Pago');
+  title.append(name,kind);card.append(title);
+  const detail=document.createElement('div');detail.className='model-detail';
+  advisorText(detail,item.description||'Modelo configurado','hint');
+  advisorText(detail,'ID: '+item.model_id,'hint');
+  advisorText(detail,'Preço configurado · entrada: '+usageFmt(item.configured_input_usd_per_million,'USD/1M')+
+    ' · saída: '+usageFmt(item.configured_output_usd_per_million,'USD/1M'),'hint');
+  advisorText(detail,item.free?
+    'Gratuito: consulta os limites e a privacidade do fornecedor.':
+    'Pago e remoto: confirma custo e tratamento de dados do fornecedor.','hint');
+  addCatalogDetails(detail,item);
+  card.append(detail);catalog.append(card);
+ }
+ $('advisorStatus').textContent='Aconselhamento local, sem chamada ao modelo e sem alteração automática.';
+}
+async function refreshModelAdvice(){
+ const serial=++adviserSequence;
+ adviserModelKey=null;$('applyRecommendedModel').disabled=true;
+ $('modelRecommend').disabled=true;$('advisorStatus').textContent='A calcular sugestão local…';
+ try{
+  const q='?task='+encodeURIComponent($('advisorTask').value)+
+   '&priority='+encodeURIComponent($('advisorPriority').value)+
+   '&sensitive='+($('advisorSensitive').checked?'true':'false');
+  const data=await get('/api/models/advice'+q);
+  if(serial!==adviserSequence)return;
+  showAdvisor(data);
+ }catch(e){
+  if(serial===adviserSequence){
+   adviserModelKey=null;$('applyRecommendedModel').disabled=true;
+   $('advisorStatus').textContent='Não foi possível recomendar: '+e.message;
+  }
+ }finally{if(serial===adviserSequence)$('modelRecommend').disabled=false}
+}
+$('modelAdvisorBtn').onclick=()=>{
+ $('navBackdrop').classList.remove('open');$('modelAdvisorDrawer').classList.add('open');
+ advisorSelection();refreshModelAdvice();
+};
+$('closeModelAdvisor').onclick=()=>$('modelAdvisorDrawer').classList.remove('open');
+$('modelRecommend').onclick=refreshModelAdvice;
+$('applyRecommendedModel').onclick=()=>{
+ if(!adviserModelKey)return;
+ if($('advisorSensitive').checked&&adviserModelKey.startsWith('free_')){
+  $('advisorStatus').textContent='Dados sensíveis: recomendação gratuita recusada.';
+  return;
+ }
+ const option=Array.from($('model').options).find(o=>o.value===adviserModelKey);
+ if(!option)return $('advisorStatus').textContent='Modelo não encontrado no seletor.';
+ $('model').value=adviserModelKey;
+ $('model').dispatchEvent(new Event('change',{bubbles:true}));
+ $('modelAdvisorDrawer').classList.remove('open');
+ $('advisorStatus').textContent='Modelo escolhido manualmente para a próxima pergunta.';
+};
+
+async function exportChatToFile(){
+ if(!window.confirm('Guardar até 1000 mensagens (máx. 5 milhões de caracteres) num ficheiro no OPPO? O ficheiro pode conter dados privados. Não inclui notas, documentos ou credenciais.'))return;
+ const button=$('exportChatBtn');button.disabled=true;
+ try{
+  const report=await get('/api/chat/export');
+  if(report.format!=='nova-chat-export-v1'||!Array.isArray(report.messages))throw new Error('Formato de exportação inválido');
+  const bytes=JSON.stringify(report,null,2);
+  const blob=new Blob([bytes],{type:'application/json;charset=utf-8'});
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  link.href=url;link.download='NOVA_conversa_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('status').textContent='Exportação local preparada: '+report.message_count+' mensagens'+(report.truncated?' (existem mensagens mais antigas)':'')+'. Revê a pasta Downloads.';
+ }catch(e){$('status').textContent='Exportação não concluída: '+e.message}
+ finally{button.disabled=false}
+}
+$('exportChatBtn').onclick=exportChatToFile;
+updateToolsSummary();load();
+</script></body></html>

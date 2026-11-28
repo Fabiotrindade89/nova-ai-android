@@ -1,0 +1,26 @@
+{
+  "review_comment": 4522414786,
+  "before": {
+    "integration_test": "failed",
+    "smoke_exit_code": 0,
+    "git_fatal_error": true,
+    "source_revision": ""
+  },
+  "after": {
+    "integration_test": "passed",
+    "smoke_exit_code": 0,
+    "git_fatal_error": false,
+    "source_revision": "oppo-installed-copy",
+    "digest_verified": true,
+    "model_status": "not_run",
+    "provider_calls": 0
+  },
+  "source_git_smoke": {
+    "exit_code": 0,
+    "source_revision": "87f8c0439456f8e5b761c959eb5b425efb0c5433",
+    "code_digest": "78f96505db93705b6d745045a6437404ee7e70c0317a66e6099f9020be31e67e",
+    "model_status": "not_run",
+    "provider_calls": 0
+  },
+  "environment": "Linux development; no OPPO execution"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "offline_regression",
+  "tests_run": 161,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "passed": 161,
+  "external_network": "blocked",
+  "provider_calls": 0,
+  "actual_cost_usd": 0
+}

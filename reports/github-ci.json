@@ -1,0 +1,13 @@
+{
+  "repository": "Fabiotrindade89/nova-ai-oppo-private",
+  "commit": "1bbc692b50563404f86187f7810a3419077394c6",
+  "run_id": 42709812206,
+  "url": "https://github.com/Fabiotrindade89/nova-ai-oppo-private/actions/runs/42709812206",
+  "job": "regression",
+  "conclusion": "success",
+  "steps": [
+    "offline regression",
+    "evaluation engine",
+    "upload evidence"
+  ]
+}

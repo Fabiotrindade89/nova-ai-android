@@ -11,11 +11,20 @@ A personal AI assistant for Android, exploring local language-model inference on
 
 ## Release status
 
-A working personal prototype exists. This repository is the public project home; source code, installation packages and reproducible build instructions are not yet available here. The public release is pending a security and dependency-license review. No open-source license has been selected yet.
+A working personal prototype exists. This repository now publishes the audited source of **NOVA AI 1.1.3** (versionCode 22) under the **GNU GPL v3** (see `LICENSE` and `NOTICE.md`). No APKs, signing keys, models, databases or backups are included; you must build and sign the app yourself. Provenance and the pinned llama.cpp revision are in `docs/BUILD_PROVENANCE.md`. Earlier project documentation is in `docs/`; the original source-branch README is `docs/upstream/NOVA_SOURCE_BRANCH_README.md`.
+
+### Tests
+
+```sh
+NOVA_OFFLINE=1 python3 evaluations/run_tests.py   # 393 tests, offline, no provider calls
+NOVA_OFFLINE=1 python3 evaluations/test_installed_smoke.py
+```
+
+The Android build (`android-prototype/`, Gradle + Chaquopy + NDK) was not rebuilt as part of this release audit.
 
 ## Community
 
-Questions and suggestions are welcome through [GitHub Issues](https://github.com/Fabiotrindade89/nova-ai-android/issues). Please do not include credentials or personal data. Contribution instructions will accompany the source release.
+Questions and suggestions are welcome through [GitHub Issues](https://github.com/Fabiotrindade89/nova-ai-android/issues). Please do not include credentials or personal data. Contributions are accepted under the same GPL v3 license.
 
 NOVA AI is an independent project, not an official product of any model provider.
 
