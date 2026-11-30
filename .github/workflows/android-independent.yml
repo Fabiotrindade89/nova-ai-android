@@ -39,6 +39,10 @@ jobs:
           printf '%s  %s\n' 9b921c154548263544e385b28b085685a395b44cfce6f4850df73f27a16dfe73 "$RUNNER_TEMP/llama.cpp.tar.gz" | sha256sum -c -
           mkdir -p android-prototype/vendor/llama.cpp
           tar -xf "$RUNNER_TEMP/llama.cpp.tar.gz" --strip-components=1 -C android-prototype/vendor/llama.cpp
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '15859902'
       - name: Install the pinned Android SDK components
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
       - name: Run offline regression
