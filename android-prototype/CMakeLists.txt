@@ -7,7 +7,9 @@ set(CMAKE_JOB_POOL_LINK nova_compile)
 if(ANDROID)
  # NDK toolchain normal variables may shadow cache entries. Directory options
  # are emitted after configuration flags and inherited by llama/ggml targets.
- add_compile_options(-O3 -DNDEBUG)
+ add_compile_options(-O3 -DNDEBUG
+  "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}=."
+  "-ffile-prefix-map=${CMAKE_CURRENT_BINARY_DIR}=./build")
 endif()
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 17)
@@ -36,3 +38,9 @@ file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/native/chat_output.h" NOVA_CHAT_OUTPUT_
 configure_file(native/provenance.cpp.in "${CMAKE_CURRENT_BINARY_DIR}/nova_provenance.cpp" @ONLY)
 add_library(nova_local SHARED native/jni.cpp "${CMAKE_CURRENT_BINARY_DIR}/nova_provenance.cpp")
 target_link_libraries(nova_local PRIVATE nova_core)
+
+if(ANDROID)
+ target_link_options(nova_local PRIVATE
+  "-Wl,-z,max-page-size=16384"
+  "-Wl,-z,common-page-size=16384")
+endif()

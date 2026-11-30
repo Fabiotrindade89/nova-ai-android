@@ -64,9 +64,9 @@ _PAID_MODELS = {
 
 _FREE_MODELS = {
     "free_nemotron": ("nvidia/nemotron-3-ultra-550b-a55b:free", "Nemotron Ultra · grátis",
-                      "Candidato principal para texto e raciocínio."),
+                      "Alternativa para texto e raciocínio."),
     "free_ernie": ("baidu/ernie-5.5-flash-preview:free", "ERNIE 5.5 Flash · grátis",
-                   "Pré-visualização para texto."),
+                   "Escolha online inicial. Pré-visualização para texto."),
     "free_super_vl": ("nvidia/nemotron-3.5-super-vl:free", "Nemotron 3.5 Super VL · grátis",
                       "A NOVA utiliza a entrada de texto deste modelo."),
     "free_lightning": ("nvidia/nemotron-3.5-lightning:free", "Nemotron 3.5 Lightning · grátis",
@@ -1163,7 +1163,7 @@ def _android_free_advice(nova):
                 "confidencial sem confirmar a política do fornecedor."
             )
         else:
-            chosen = "free_nemotron"
+            chosen = "free_ernie"
             warning = (
                 "A disponibilidade dos modelos gratuitos não é garantida. "
                 "A sugestão não executa IA e não ativa modelos pagos."

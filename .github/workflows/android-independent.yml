@@ -1,0 +1,91 @@
+name: NOVA Android independent build
+on:
+  push:
+    branches: [release/public-1.1.3]
+  workflow_dispatch:
+concurrency:
+  group: nova-public-1.1.3
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  android:
+    if: ${{ github.event.repository.private == false && github.ref == 'refs/heads/release/public-1.1.3' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NOVA_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.8'
+      - name: Fetch and verify exact Gradle and llama.cpp
+        shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/gradle.zip" https://downloads.gradle.org/distributions/gradle-8.11.1-bin.zip
+          printf '%s  %s\n' f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6 "$RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/gradle-8.11.1/bin" >> "$GITHUB_PATH"
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/llama.cpp.tar.gz" https://codeload.github.com/ggml-org/llama.cpp/tar.gz/9048bad8d6e3a0f9f1726e238e451181c7e02613
+          printf '%s  %s\n' 9b921c154548263544e385b28b085685a395b44cfce6f4850df73f27a16dfe73 "$RUNNER_TEMP/llama.cpp.tar.gz" | sha256sum -c -
+          mkdir -p android-prototype/vendor/llama.cpp
+          tar -xf "$RUNNER_TEMP/llama.cpp.tar.gz" --strip-components=1 -C android-prototype/vendor/llama.cpp
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '15859902'
+      - name: Install the pinned Android SDK components
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Run offline regression
+        run: python evaluations/run_tests.py
+      - name: Stage audited inputs and release notices
+        run: python tools/android_public_stage.py
+      - name: Render the launcher assets
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: 'Pillow==12.3.0'
+          python tools/generate_nova_launcher_icon.py
+      - name: Build and verify the unsigned APK
+        shell: bash
+        run: |
+          gradle -p android-prototype :app:assembleRelease --no-daemon --max-workers=2
+          apk=android-prototype/app/build/outputs/apk/release/app-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          test -s "$apk"
+          unzip -tq "$apk"
+          "$tools/aapt" dump badging "$apk" | grep -E "^package: name='pt\.novaai\.oppo\.publicrelease' versionCode='22' versionName='1\.1\.3'([[:space:]]|$)"
+          "$tools/aapt" dump permissions "$apk" > "$RUNNER_TEMP/nova-permissions.txt"
+          awk '/^uses-permission/ { print }' "$RUNNER_TEMP/nova-permissions.txt" > "$RUNNER_TEMP/nova-requested-permissions.txt"
+          test "$(cat "$RUNNER_TEMP/nova-requested-permissions.txt")" = "uses-permission: name='android.permission.INTERNET'"
+          "$tools/zipalign" -P 16 -f 4 "$apk" "$RUNNER_TEMP/nova-unsigned.apk"
+          apk="$RUNNER_TEMP/nova-unsigned.apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          python tools/android_public_verify.py "$apk"
+          sha256sum "$apk"
+          printf 'Source commit %s\n' "$GITHUB_SHA"
+      - name: Seal the unsigned review artifact
+        if: vars.NOVA_RC_FREE_ARTIFACT_STORAGE == 'true'
+        shell: bash
+        run: |
+          apk="$RUNNER_TEMP/nova-unsigned.apk"
+          test "$(stat -c %s "$apk")" -le 52428800
+          openssl cms -encrypt -binary -aes-256-gcm -in "$apk" -outform DER \
+            -out "$RUNNER_TEMP/nova-unsigned.apk.cms" docs/distribution/rc-artifact-recipient.pem
+      - name: Retain the sealed artifact for private review
+        if: vars.NOVA_RC_FREE_ARTIFACT_STORAGE == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nova-1.1.3-unsigned-sealed
+          path: ${{ runner.temp }}/nova-unsigned.apk.cms
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
