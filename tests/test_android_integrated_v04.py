@@ -157,7 +157,7 @@ class IntegratedSecurityTests(unittest.TestCase):
     def test_android_app_uses_new_identity_and_zero_source_credentials(self):
         manifest=(ROOT/"android-prototype/app/src/main/AndroidManifest.xml").read_text("utf-8")
         gradle=(ROOT/"android-prototype/app/build.gradle").read_text("utf-8")
-        self.assertIn("applicationId 'pt.novaai.oppo.stable'",gradle)
+        self.assertIn("applicationId 'pt.novaai.oppo.publicrelease'",gradle)
         self.assertIn("versionName '1.1.3'",gradle)
         self.assertIn("android.permission.INTERNET",manifest)
         xml=(ROOT/"android-prototype/app/src/main/res/xml/nova_network_security.xml").read_text("utf-8")
@@ -234,7 +234,7 @@ class IntegratedSecurityTests(unittest.TestCase):
         self.assertFalse(models['auto_switch'])
         self.assertEqual([m['key'] for m in models['models']],
             ['free_auto','paid_luna','paid_deepseek','paid_sonnet'])
-        self.assertEqual(obj.model_advice()['recommended_key'],'free_nemotron')
+        self.assertEqual(obj.model_advice()['recommended_key'],'free_ernie')
 
     def test_paid_inference_requires_current_confirmation_and_budget(self):
         class Stub:
@@ -517,7 +517,7 @@ class IntegratedSecurityTests(unittest.TestCase):
         beta._android_free_advice(stub)
         beta._android_free_advice(stub)  # Activity re-creation never double wraps.
         advice=stub.model_advice('programacao', 'equilibrio', False)
-        self.assertEqual(advice['recommended_key'], 'free_nemotron')
+        self.assertEqual(advice['recommended_key'], 'free_ernie')
         self.assertTrue(all(k.startswith('free_') for k in advice['alternatives']))
         sensitive=stub.model_advice('conversa','gratuito',True)
         self.assertEqual(sensitive['recommended_key'],'free_auto')

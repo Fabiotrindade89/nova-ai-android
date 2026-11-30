@@ -18,8 +18,16 @@ def adapt(html: str) -> str:
                  '<title>NOVA AI 1.1.3 · OPPO</title>')
     html = _once(html, '<option value="rapido" selected>',
                  '<option value="rapido">')
-    html = _once(html, '<option value="free_auto">',
-                 '<option value="free_auto" selected>')
+    html = _once(
+        html,
+        "const p=document.createElement('p');p.append(novaInline(paragraph.join(' ')));root.append(p);",
+        """const p=document.createElement('p');
+    paragraph.forEach((line,index)=>{
+      if(index) p.append(document.createElement('br'));
+      p.append(novaInline(line));
+    });
+    root.append(p);""",
+    )
     # Android intentionally blocks paid inference. Hide options which the
     # backend would reject rather than suggesting unusable providers.
     for key in ("economico", "rapido", "principal", "avancado", "premium"):
@@ -48,7 +56,7 @@ def adapt(html: str) -> str:
     html = _once(
         html,
         '<option value="free_gemma">Gemma 4 · grátis</option>',
-        '<option value="free_ernie">ERNIE 5.5 Flash · grátis</option>'
+        '<option value="free_ernie" selected>ERNIE 5.5 Flash · grátis</option>'
         '<option value="free_super_vl">Nemotron 3.5 Super VL · texto · grátis</option>'
         '<option value="free_lightning">Nemotron 3.5 Lightning · grátis</option>'
         '<option value="free_gemma">Gemma 4 26B · texto · grátis</option>'
@@ -878,9 +886,9 @@ html[data-nova-theme] .input-shell:focus-within{
     html = adapt_p2_ui(adapt_audit_ui(adapt_resilience(html)))
     from pathlib import Path
     local_ui = Path(__file__).with_name("local_chat_ui.js").read_text(encoding="utf-8")
-    html = _once(html, '<option value="free_auto" selected>',
+    html = _once(html, '<option value="free_auto">',
                  '<option value="local_gguf">IA Local · Offline</option>'
-                 + '<option value="free_auto" selected>')
+                 + '<option value="free_auto">')
     html = _once(html, '<div class="input-shell">',
                  '<div id="localControls" hidden>'
                  '<div class="tool-buttons">'
