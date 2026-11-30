@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   regression:
-    if: github.ref != 'refs/heads/release/public-1.1.3' && github.head_ref != 'release/public-1.1.3'
+    if: github.ref != 'refs/heads/release/public-1.1.3' && github.head_ref != 'release/public-1.1.3' && github.ref != 'refs/heads/release/recovery-1.1.3'
     runs-on: ubuntu-latest
     env:
       NOVA_OFFLINE: '1'

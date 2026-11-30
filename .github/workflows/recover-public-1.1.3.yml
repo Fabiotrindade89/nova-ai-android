@@ -1,0 +1,147 @@
+name: NOVA 1.1.3 final binary recovery
+on:
+  push:
+    branches: [release/recovery-1.1.3]
+concurrency:
+  group: nova-recovery-1.1.3
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  android:
+    if: ${{ github.event.repository.private == false && github.ref == 'refs/heads/release/recovery-1.1.3' && github.repository == 'Fabiotrindade89/nova-ai-android' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NOVA_OFFLINE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: 8552f0ab12802811fe3d3c503c9d44c9c39005ce
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.8'
+      - name: Fetch and verify exact Gradle and llama.cpp
+        shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = 8552f0ab12802811fe3d3c503c9d44c9c39005ce
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/gradle.zip" https://downloads.gradle.org/distributions/gradle-8.11.1-bin.zip
+          printf '%s  %s\n' f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6 "$RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/gradle-8.11.1/bin" >> "$GITHUB_PATH"
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/llama.cpp.tar.gz" https://codeload.github.com/ggml-org/llama.cpp/tar.gz/9048bad8d6e3a0f9f1726e238e451181c7e02613
+          printf '%s  %s\n' 9b921c154548263544e385b28b085685a395b44cfce6f4850df73f27a16dfe73 "$RUNNER_TEMP/llama.cpp.tar.gz" | sha256sum -c -
+          mkdir -p android-prototype/vendor/llama.cpp
+          tar -xf "$RUNNER_TEMP/llama.cpp.tar.gz" --strip-components=1 -C android-prototype/vendor/llama.cpp
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          cmdline-tools-version: '15859902'
+      - name: Install the pinned Android SDK components
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Stage audited inputs and release notices
+        run: python tools/android_public_stage.py
+      - name: Render the launcher assets
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: 'Pillow==12.3.0'
+          python tools/generate_nova_launcher_icon.py
+      - name: Build and verify the unsigned APK
+        shell: bash
+        run: |
+          gradle -p android-prototype :app:assembleRelease --no-daemon --max-workers=2
+          apk=android-prototype/app/build/outputs/apk/release/app-release-unsigned.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          test -s "$apk"
+          unzip -tq "$apk"
+          "$tools/aapt" dump badging "$apk" | grep -E "^package: name='pt\.novaai\.oppo\.publicrelease' versionCode='22' versionName='1\.1\.3'([[:space:]]|$)"
+          "$tools/aapt" dump permissions "$apk" > "$RUNNER_TEMP/nova-permissions.txt"
+          awk '/^uses-permission/ { print }' "$RUNNER_TEMP/nova-permissions.txt" > "$RUNNER_TEMP/nova-requested-permissions.txt"
+          test "$(cat "$RUNNER_TEMP/nova-requested-permissions.txt")" = "uses-permission: name='android.permission.INTERNET'"
+          "$tools/zipalign" -P 16 -f 4 "$apk" "$RUNNER_TEMP/nova-unsigned.apk"
+          apk="$RUNNER_TEMP/nova-unsigned.apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          python tools/android_public_verify.py "$apk"
+          sha256sum "$apk"
+          git show -s --format="Source commit %H" HEAD
+      - name: Attach the encrypted candidate to the unpublished review draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          apk="$RUNNER_TEMP/nova-unsigned.apk"
+          test "$(stat -c %s "$apk")" -le 52428800
+          openssl cms -encrypt -binary -aes-256-gcm -in "$apk" -outform DER \
+            -out "$RUNNER_TEMP/nova-unsigned.apk.cms" docs/distribution/rc-artifact-recipient.pem
+          python - <<'PYCODE'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+
+          repo = "Fabiotrindade89/nova-ai-android"
+          draft_id = 463544238
+          commit = "8552f0ab12802811fe3d3c503c9d44c9c39005ce"
+          root = f"https://api.github.com/repos/{repo}"
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Accept": "application/vnd.github+json",
+          }
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          with urlopen(Request(f"{root}/releases/{draft_id}", headers=headers), timeout=30) as response:
+              draft = json.load(response)
+          if (draft["id"] != draft_id or draft["draft"] is not True or draft["published_at"]
+                  or draft["tag_name"] != "v1.1.3" or draft["target_commitish"] != commit
+                  or draft["assets"]):
+              raise SystemExit("Unexpected release state. No attachment uploaded.")
+          name = "NOVA-AI-1.1.3-v22-unsigned.apk.cms"
+          data = (tmp / "nova-unsigned.apk.cms").read_bytes()
+          req = Request(f"https://uploads.github.com/repos/{repo}/releases/{draft_id}/assets?name={name}",
+                        data=data, headers={**headers, "Content-Type": "application/octet-stream"},
+                        method="POST")
+          with urlopen(req, timeout=120) as response:
+              asset = json.load(response)
+          if asset["name"] != name or asset["size"] != len(data):
+              raise SystemExit("Uploaded asset did not match the expected name or size.")
+          print(f'Draft asset {asset["id"]} {len(data)} bytes SHA-256 {hashlib.sha256(data).hexdigest()}')
+          with urlopen(Request(f"{root}/releases/{draft_id}", headers=headers), timeout=30) as response:
+              if not json.load(response)["draft"]:
+                  raise SystemExit("Release state changed unexpectedly.")
+
+          class PreserveRedirect(HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, msg, hdrs, url):
+                  return None
+
+          req = Request(f'{root}/releases/assets/{asset["id"]}?download=1',
+                        headers={**headers, "Accept": "application/octet-stream"})
+          try:
+              with build_opener(PreserveRedirect()).open(req, timeout=30):
+                  print("Review asset is available via authenticated draft download.")
+          except HTTPError as response:
+              if response.code not in (301, 302, 303, 307, 308):
+                  raise SystemExit(f"Draft asset download returned HTTP {response.code}.")
+              locator = response.headers["Location"]
+              url = urlsplit(locator)
+              if url.scheme != "https" or not (url.hostname or "").endswith(".githubusercontent.com"):
+                  raise SystemExit("Unexpected download redirect host.")
+              (tmp / "draft-download-url").write_text(locator, encoding="utf-8")
+          PYCODE
+          if test -s "$RUNNER_TEMP/draft-download-url"; then
+            openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/draft-download-url" \
+              -outform DER -out "$RUNNER_TEMP/draft-download-url.cms" docs/distribution/rc-artifact-recipient.pem
+            printf 'Encrypted draft download locator: '
+            base64 -w 0 "$RUNNER_TEMP/draft-download-url.cms"
+            printf '\n'
+          fi
