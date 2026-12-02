@@ -1,54 +1,74 @@
 # NOVA AI
 
-A personal AI assistant for Android, exploring local language-model inference on smartphones alongside optional online inference.
+**Your AI assistant on Android — local first, online when you choose.**
 
-## What you can do
+NOVA AI is an independent, open-source Android project exploring how useful AI can run directly on a smartphone, without requiring a cloud subscription or a separate Termux session for normal app use.
 
-- Explore on-device language-model inference with llama.cpp and compatible models.
-- Choose optional online inference when connectivity and provider access are available.
-- Use the Android interface without Termux during normal operation.
+[**Download NOVA AI 1.1.3 for Android (APK)**](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3/NOVA-AI-1.1.3-v22-public.apk) · [Release notes and checksums](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Roadmap](ROADMAP.md) · [Português](#português)
 
-Model speed, memory usage and answer quality depend on the device and model. Offline inference is not a guarantee of accuracy; online requests may send content to the selected provider.
+**Current public release:** 1.1.3 (build 22), published 30 November 2026. Android 8.0+ (API 26), ARM64. APK: approximately 30 MB. Models are not bundled.
 
-## Project goals
+## What you can do today
 
-- Run compatible local models without an internet connection.
-- Keep online inference optional and user-configurable.
-- Provide a simple Android interface without requiring Termux during normal use.
-- Make privacy, resource limits and model compatibility explicit.
+| Capability | Status |
+| --- | --- |
+| Local AI chat using compatible GGUF models and llama.cpp | Offline chat validated on a physical OPPO running Android 13 |
+| Optional online AI through OpenRouter | Manually confirmed by the project owner; provider availability and pricing vary |
+| Standalone Android app | Installation, cold start and interface validated on the same device |
+| Persistent settings and local state | Persistence after restart validated on the same device |
 
-## Release status
+NOVA is an early public release, not a fully validated replacement for every cloud assistant. Local performance and model compatibility depend on your phone, available memory, storage and model. No paid NOVA subscription is required; external providers may charge for their services.
 
-A working personal prototype exists. This repository now publishes the audited source of **NOVA AI 1.1.3** (versionCode 22) under the **GNU GPL v3** (see `LICENSE` and `NOTICE.md`). No APKs, signing keys, models, databases or backups are included; you must build and sign the app yourself. Provenance and the pinned llama.cpp revision are in `docs/BUILD_PROVENANCE.md`. Earlier project documentation is in `docs/`; the original source-branch README is `docs/upstream/NOVA_SOURCE_BRANCH_README.md`.
+## Get started
 
-## Getting started
+1. Download the signed APK from the [official release](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3).
+2. Check that your device supports Android 8.0 or later and ARM64. Read the [installation and verification guide](docs/INSTALL.md).
+3. Install the APK, select a compatible local GGUF model and follow the in-app setup. Local inference needs a model stored on your device.
+4. Online inference is optional; configure your own provider access only if you choose to use it.
 
-Clone the public source repository:
+The public package is `pt.novaai.oppo.publicrelease`. It is separate from the original personal installation. Do not expect data or settings to migrate automatically.
+
+## Privacy and limitations
+
+- Local inference can operate without internet access after the model is available. Model downloads and online features may require connectivity.
+- Online requests may transmit prompts and relevant context to the selected provider. Review its policies and pricing before sharing sensitive information.
+- Free online models and quotas are provider-dependent; zero-cost usage was not independently verified.
+- Offline answers can still be wrong. No accuracy, universal device compatibility or security guarantee is implied.
+- 16 KiB page-size compatibility was checked statically, not on physical 16 KiB hardware.
+
+## Development and evidence
+
+- [Changelog](CHANGELOG.md) — public release history.
+- [Roadmap](ROADMAP.md) — what is available, what remains unverified, and planned work.
+- [Build provenance](docs/BUILD_PROVENANCE.md) and [distribution build guide](docs/distribution/README.md) — source, dependencies, packaging and signing.
+- [GitHub Actions](https://github.com/Fabiotrindade89/nova-ai-android/actions) — automated checks; these are not a substitute for device testing.
+- [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md) — how to help or report problems.
+
+The source is available under [GNU GPL v3](LICENSE); see also [third-party notices](docs/distribution/third-party-notices/THIRD-PARTY-NOTICES.md). The release includes the distribution source bundle. No private signing keys, personal data or model weights are distributed.
+
+To run offline regression checks from a fresh source checkout:
 
 ```sh
-git clone https://github.com/Fabiotrindade89/nova-ai-android.git
-cd nova-ai-android
-```
-
-For Android build prerequisites, the pinned native dependency and signing requirements, see [Build provenance](docs/BUILD_PROVENANCE.md). A complete independently verified build procedure and downloadable APK are not yet available.
-
-### Tests
-
-```sh
-NOVA_OFFLINE=1 python3 evaluations/run_tests.py   # 393 tests, offline, no provider calls
+NOVA_OFFLINE=1 python3 evaluations/run_tests.py
 NOVA_OFFLINE=1 python3 evaluations/test_installed_smoke.py
 ```
 
-The Android build (`android-prototype/`, Gradle + Chaquopy + NDK) was not rebuilt as part of this release audit.
+For Android compilation, use the distribution build guide above. A self-built APK needs your own signing key; matching the official signed APK byte-for-byte is not claimed.
 
-## Community
+## Help shape NOVA
 
-Read the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md) before submitting changes or reporting vulnerabilities.
+Try the app and tell us what works, what does not, and which local models your device can run. [Open an issue](https://github.com/Fabiotrindade89/nova-ai-android/issues) with your Android version, device model, NOVA version and reproducible steps. Use synthetic data; never share credentials or private conversations.
 
-Questions and suggestions are welcome through [GitHub Issues](https://github.com/Fabiotrindade89/nova-ai-android/issues). Please do not include credentials or personal data. Contributions are accepted under the same GPL v3 license.
-
-NOVA AI is an independent project, not an official product of any model provider.
+NOVA AI is an independent project, not affiliated with any model provider.
 
 ## Português
 
-Assistente pessoal de inteligência artificial para Android, com inferência local e opção de utilização online. O código-fonte auditado da versão 1.1.3 está disponível sob GPL v3. A compilação Android não foi repetida nesta auditoria; não são disponibilizadas APKs nem modelos neste repositório. Sugestões são bem-vindas através das Issues.
+**NOVA AI — assistente de inteligência artificial para Android, com execução local e ligação online opcional.**
+
+A versão pública 1.1.3 (build 22) foi lançada em 30 de novembro de 2026. Permite conversar com modelos GGUF compatíveis no próprio telemóvel e utilizar modelos online através da OpenRouter, se o utilizador optar por isso. Não exige uma subscrição NOVA nem uma sessão Termux separada durante a utilização normal.
+
+[**Descarregar APK**](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3/NOVA-AI-1.1.3-v22-public.apk) · [Instruções de instalação](docs/INSTALL.md) · [Histórico](CHANGELOG.md) · [Plano de desenvolvimento](ROADMAP.md)
+
+Requisitos: Android 8 ou superior, ARM64 e espaço adicional para os modelos. A instalação, o arranque, a interface, as definições, a conversa offline e a persistência após reinício foram validados num OPPO com Android 13. A utilização online foi confirmada manualmente pelo proprietário; os custos e a disponibilidade dos fornecedores não são garantidos. O desempenho depende do equipamento e do modelo. Os pedidos online podem transmitir dados ao fornecedor escolhido.
+
+O código é aberto sob GPL v3. A aplicação está numa fase pública inicial: feedback e relatos de incompatibilidades são bem-vindos nas [Issues](https://github.com/Fabiotrindade89/nova-ai-android/issues). Não envies dados pessoais nem chaves de acesso.

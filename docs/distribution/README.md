@@ -1,6 +1,6 @@
-# NOVA AI 1.1.3 public distribution candidate
+# NOVA AI 1.1.3 public distribution — build guide
 
-The public candidate uses package ID `pt.novaai.oppo.publicrelease`, version 1.1.3 (22), Android API 26+ and ARM64. This ID provides a separate installation and data directory. The release candidate restores the Android source for the existing 1.1.3 app and changes the packaging identity, native path metadata, 16 KiB alignment and notices.
+The public distribution uses package ID `pt.novaai.oppo.publicrelease`, version 1.1.3 (22), Android API 26+ and ARM64. This ID provides a separate installation and data directory. The release candidate restores the Android source for the existing 1.1.3 app and changes the packaging identity, native path metadata, 16 KiB alignment and notices.
 
 The Android HTML generated during staging has SHA-256 `e18ef23fca7617dd08213bd282eebfd5a8833de468ac70678e8ed8d349581666`. The build checks that the APK includes the staged asset bytes, normalized bytecode from the 16 staged Python modules and the native source fingerprints.
 
@@ -23,6 +23,6 @@ The workflow also checks the APK identity, native and ZIP alignment, assets and 
 
 The workflow stages the project GPL text, the [third-party notices](third-party-notices/THIRD-PARTY-NOTICES.md) and the two SHA-256-verified notices from the exact Android NDK. The review must reconcile the final contents and dependencies with those notices. Make equivalent, free access to the exact Corresponding Source and the applicable installation information available with any approved binary distribution.
 
-This branch is for review and validation before distribution.
+The public release was published on 30 November 2026. Download the official signed APK, source bundle and checksums from [v1.1.3](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3). The RC review instructions below are historical build and validation procedures, not an installation prerequisite.
 
 For the RC review, the workflow uploads only an encrypted unsigned APK when the repository variable `NOVA_RC_FREE_ARTIFACT_STORAGE` is explicitly set to `true` after confirming the free storage allowance. The upload is capped at 50 MiB of input and retained for one day. The transport certificate here contains only a public key. Reviewers should compare the decrypted APK hash with the run log.
