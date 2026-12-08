@@ -4,9 +4,11 @@
 
 NOVA AI is an independent, open-source Android project exploring how useful AI can run directly on a smartphone, without requiring a cloud subscription or a separate Termux session for normal app use.
 
-[**Download NOVA AI 1.1.3 for Android (APK)**](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3/NOVA-AI-1.1.3-v22-public.apk) · [Release notes and checksums](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Roadmap](ROADMAP.md) · [Português](#português)
+[**Review NOVA AI 1.1.3 release status**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Release notes and checksums](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Roadmap](ROADMAP.md) · [Português](#português)
 
 **Current public release:** 1.1.3 (build 22), published 30 November 2026. Android 8.0+ (API 26), ARM64. APK: approximately 30 MB. Models are not bundled.
+
+**Release assurance:** approved with caveats; further binary distribution and promotion remain on hold pending [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9). The existing release remains available for reference; no new binary is authorized.
 
 ## What you can do today
 
@@ -19,9 +21,9 @@ NOVA AI is an independent, open-source Android project exploring how useful AI c
 
 NOVA is an early public release, not a fully validated replacement for every cloud assistant. Local performance and model compatibility depend on your phone, available memory, storage and model. No paid NOVA subscription is required; external providers may charge for their services.
 
-## Get started
+## Installation reference (existing release)
 
-1. Download the signed APK from the [official release](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3).
+1. Review the [release assurance status](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) and the [existing release notes](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) before deciding whether to use the existing APK.
 2. Check that your device supports Android 8.0 or later and ARM64. Read the [installation and verification guide](docs/INSTALL.md).
 3. Install the APK, select a compatible local GGUF model and follow the in-app setup. Local inference needs a model stored on your device.
 4. Online inference is optional; configure your own provider access only if you choose to use it.
@@ -57,7 +59,7 @@ For Android compilation, use the distribution build guide above. A self-built AP
 
 ## Help shape NOVA
 
-Try the app and tell us what works, what does not, and which local models your device can run. [Open an issue](https://github.com/Fabiotrindade89/nova-ai-android/issues) with your Android version, device model, NOVA version and reproducible steps. Use synthetic data; never share credentials or private conversations.
+Review the source and documentation, or share reproducible observations from an existing installation. [Open an issue](https://github.com/Fabiotrindade89/nova-ai-android/issues) with your Android version, device model, NOVA version and reproducible steps. Use synthetic data; never share credentials or private conversations.
 
 NOVA AI is an independent project, not affiliated with any model provider.
 
@@ -67,7 +69,9 @@ NOVA AI is an independent project, not affiliated with any model provider.
 
 A versão pública 1.1.3 (build 22) foi lançada em 30 de novembro de 2026. Permite conversar com modelos GGUF compatíveis no próprio telemóvel e utilizar modelos online através da OpenRouter, se o utilizador optar por isso. Não exige uma subscrição NOVA nem uma sessão Termux separada durante a utilização normal.
 
-[**Descarregar APK**](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3/NOVA-AI-1.1.3-v22-public.apk) · [Instruções de instalação](docs/INSTALL.md) · [Histórico](CHANGELOG.md) · [Plano de desenvolvimento](ROADMAP.md)
+[**Consultar estado da release**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Release existente](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Instruções de instalação](docs/INSTALL.md) · [Histórico](CHANGELOG.md) · [Plano de desenvolvimento](ROADMAP.md)
+
+**Estado:** aprovada com ressalvas. A promoção e nova distribuição de binários estão suspensas até decisão registada na issue #9. A release existente permanece disponível para referência.
 
 Requisitos: Android 8 ou superior, ARM64 e espaço adicional para os modelos. A instalação, o arranque, a interface, as definições, a conversa offline e a persistência após reinício foram validados num OPPO com Android 13. A utilização online foi confirmada manualmente pelo proprietário; os custos e a disponibilidade dos fornecedores não são garantidos. O desempenho depende do equipamento e do modelo. Os pedidos online podem transmitir dados ao fornecedor escolhido.
 
