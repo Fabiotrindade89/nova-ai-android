@@ -17,6 +17,8 @@ python3 tools/generate_nova_launcher_icon.py
 gradle -p android-prototype :app:assembleRelease --no-daemon --max-workers=2
 ```
 
+For a reproducible unsigned APK, run `export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"` and `python3 tools/normalize_build_mtimes.py "$PWD" "$SOURCE_DATE_EPOCH"` after the staging and icon steps and before Gradle. The Gradle build sorts the keys of `assets/chaquopy/build.json`. The [reproducibility workflow](../../.github/workflows/android-reproducibility.yml) compares six builds on three runners. It proves reproducibility only for the same source commit and runner image, and does not make the already published 1.1.3 APK reproducible.
+
 The workflow also checks the APK identity, native and ZIP alignment, assets and build metadata. The owner of the public distribution can sign a verified candidate offline using a dedicated key. Keep separate keys for the public and personal installations. Record the artifact hash, signing certificate and exact source revision with a future distribution.
 
 ## Corresponding Source and notices

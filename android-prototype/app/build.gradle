@@ -54,3 +54,26 @@ chaquopy {
         }
     }
 }
+
+// Reproducible builds: Chaquopy writes assets/chaquopy/build.json with a
+// run-dependent key order. Sort the keys (semantics unchanged) before packaging
+// and fail the build if the sorted document is not equal to the original.
+afterEvaluate {
+    tasks.matching { it.name ==~ /(generate.*Python.*Assets|mergeReleaseAssets|compressReleaseAssets)/ }.configureEach { t ->
+        t.doLast {
+            def sortKeys
+            sortKeys = { x ->
+                if (x instanceof Map) { return new TreeMap(x.collectEntries { k, v -> [(k): sortKeys(v)] }) }
+                if (x instanceof List) { return x.collect { sortKeys(it) } }
+                return x
+            }
+            t.outputs.files.asFileTree.matching { include '**/build.json' }.each { f ->
+                def original = new groovy.json.JsonSlurper().parseText(f.text)
+                def sorted = sortKeys(original)
+                if (sorted != original) { throw new GradleException("build.json normalization changed its contents: ${f}") }
+                f.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(sorted)) + "\n"
+                println "build-json-normalized: ${f.name} (${t.name})"
+            }
+        }
+    }
+}
