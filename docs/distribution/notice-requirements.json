@@ -1,37 +1,380 @@
 {
-  "_comment": "Maps every shipped native/extension payload to the notice file that must carry its license. Sentinels must appear in THAT file (not in the index THIRD-PARTY-NOTICES.md). Verified against CPython v3.14.8, Chaquopy 17.2.0 runtime and the published 1.1.3 APK inventory.",
-  "components": [
-    {"id": "hacl-star", "notice": "HACL-STAR-MIT.txt", "license": "MIT",
-     "sentinels": ["Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation", "Copyright (c) 2022-2023 HACL* Contributors", "Permission is hereby granted, free of charge", "THE SOFTWARE IS PROVIDED \"AS IS\""],
-     "provides": ["_md5", "_sha1", "_sha2", "_sha3", "_blake2", "_hmac"]},
-    {"id": "libmpdec", "notice": "CPYTHON-3.14.8-INCORPORATED-NOTICES.rst", "license": "BSD-2-Clause",
-     "sentinels": ["libmpdec", "Copyright (c) 2008-2020 Stefan Krah"], "provides": ["_decimal"]},
-    {"id": "expat", "notice": "EXPAT-CPYTHON-3.14.8.txt", "license": "MIT",
-     "sentinels": ["Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper"], "provides": ["pyexpat", "_elementtree"]},
-    {"id": "openssl", "notice": "OPENSSL-3.5.9.txt", "license": "Apache-2.0",
-     "sentinels": ["Apache License"], "provides": ["_ssl", "_hashlib", "libssl_python", "libcrypto_python", "libssl_chaquopy", "libcrypto_chaquopy"]},
-    {"id": "sqlite", "notice": "SQLITE-PUBLIC-DOMAIN.html", "license": "public-domain",
-     "sentinels": ["SQLite Copyright"], "provides": ["_sqlite3", "libsqlite3_python", "libsqlite3_chaquopy"]},
-    {"id": "zstd", "notice": "ZSTD-1.5.7-BSD.txt", "license": "BSD-3-Clause",
-     "sentinels": ["Copyright (c) Meta Platforms, Inc. and affiliates."], "provides": ["_zstd"]},
-    {"id": "bzip2", "notice": "BZIP2-1.0.8.txt", "license": "bzip2-1.0.6",
-     "sentinels": ["Julian R Seward"], "provides": ["_bz2"]},
-    {"id": "libffi", "notice": "LIBFFI-3.4.4.txt", "license": "MIT",
-     "sentinels": ["Anthony Green, Red Hat, Inc"], "provides": ["_ctypes"]},
-    {"id": "xz", "notice": "XZ-5.4.6.txt", "license": "public-domain",
-     "sentinels": ["public domain"], "provides": ["_lzma"]},
-    {"id": "chaquopy", "notice": "CHAQUOPY-17.2.0.txt", "license": "MIT",
-     "sentinels": ["Copyright (c) 2017-2025 Chaquo Ltd and contributors"], "provides": ["libchaquopy_java", "chaquopy"]},
-    {"id": "llama-cpp", "notice": "LLAMA-CPP.txt", "license": "MIT",
-     "sentinels": ["Copyright (c) 2023-2026 The ggml authors"], "provides": ["libnova_local"]},
-    {"id": "nlohmann-json", "notice": "NLOHMANN-JSON.txt", "license": "MIT",
-     "sentinels": ["Copyright (c) 2013-2025 Niels Lohmann"], "provides": ["libnova_local"]},
-    {"id": "cpython-psf", "notice": "CPYTHON-3.14.8.txt", "license": "PSF-2.0",
-     "sentinels": ["PSF"], "provides": ["libpython3.14", "libpython3"]},
-    {"id": "ndk-libcxx", "notice": null, "license": "Apache-2.0 WITH LLVM-exception",
-     "sentinels": [], "provides": ["libc++_shared"],
-     "note": "notice shipped as generated NDK-r27c-NOTICE / NOTICE.toolchain (hash-pinned in tools/android_public_stage.py)"}
-  ],
-  "psf_modules": ["_asyncio", "_bisect", "_codecs_cn", "_codecs_hk", "_codecs_iso2022", "_codecs_jp", "_codecs_kr", "_codecs_tw", "_csv", "_heapq", "_interpchannels", "_interpqueues", "_interpreters", "_json", "_lsprof", "_multibytecodec", "_pickle", "_posixsubprocess", "_queue", "_random", "_remote_debugging", "_socket", "_statistics", "_struct", "_xxtestfuzz", "_zoneinfo", "array", "binascii", "cmath", "fcntl", "math", "mmap", "resource", "select", "syslog", "termios", "unicodedata", "xxlimited", "xxlimited_35", "xxsubtype"],
-  "platform_modules": ["zlib"]
+ "_comment": "Maps every shipped native/extension payload to the notice file that must carry its license. Sentinels must appear in THAT file (not in the index THIRD-PARTY-NOTICES.md). Verified against CPython v3.14.8, Chaquopy 17.2.0 runtime and the published 1.1.3 APK inventory.",
+ "components": [
+  {
+   "id": "hacl-star",
+   "notice": "HACL-STAR-MIT.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation",
+    "Copyright (c) 2022-2023 HACL* Contributors",
+    "Permission is hereby granted, free of charge",
+    "THE SOFTWARE IS PROVIDED \"AS IS\""
+   ],
+   "provides": [
+    "_md5",
+    "_sha1",
+    "_sha2",
+    "_sha3",
+    "_blake2",
+    "_hmac"
+   ]
+  },
+  {
+   "id": "libmpdec",
+   "notice": "CPYTHON-3.14.8-INCORPORATED-NOTICES.rst",
+   "license": "BSD-2-Clause",
+   "sentinels": [
+    "libmpdec",
+    "Copyright (c) 2008-2020 Stefan Krah"
+   ],
+   "provides": [
+    "_decimal"
+   ]
+  },
+  {
+   "id": "expat",
+   "notice": "EXPAT-CPYTHON-3.14.8.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper"
+   ],
+   "provides": [
+    "pyexpat",
+    "_elementtree"
+   ]
+  },
+  {
+   "id": "openssl",
+   "notice": "OPENSSL-3.5.9.txt",
+   "license": "Apache-2.0",
+   "sentinels": [
+    "Apache License"
+   ],
+   "provides": [
+    "_ssl",
+    "_hashlib",
+    "libssl_python",
+    "libcrypto_python",
+    "libssl_chaquopy",
+    "libcrypto_chaquopy"
+   ]
+  },
+  {
+   "id": "sqlite",
+   "notice": "SQLITE-PUBLIC-DOMAIN.html",
+   "license": "public-domain",
+   "sentinels": [
+    "SQLite Copyright"
+   ],
+   "provides": [
+    "_sqlite3",
+    "libsqlite3_python",
+    "libsqlite3_chaquopy"
+   ]
+  },
+  {
+   "id": "zstd",
+   "notice": "ZSTD-1.5.7-BSD.txt",
+   "license": "BSD-3-Clause",
+   "sentinels": [
+    "Copyright (c) Meta Platforms, Inc. and affiliates."
+   ],
+   "provides": [
+    "_zstd"
+   ]
+  },
+  {
+   "id": "bzip2",
+   "notice": "BZIP2-1.0.8.txt",
+   "license": "bzip2-1.0.6",
+   "sentinels": [
+    "Julian R Seward"
+   ],
+   "provides": [
+    "_bz2"
+   ]
+  },
+  {
+   "id": "libffi",
+   "notice": "LIBFFI-3.4.4.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Anthony Green, Red Hat, Inc"
+   ],
+   "provides": [
+    "_ctypes"
+   ]
+  },
+  {
+   "id": "xz",
+   "notice": "XZ-5.4.6.txt",
+   "license": "public-domain",
+   "sentinels": [
+    "public domain"
+   ],
+   "provides": [
+    "_lzma"
+   ]
+  },
+  {
+   "id": "chaquopy",
+   "notice": "CHAQUOPY-17.2.0.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2017-2025 Chaquo Ltd and contributors"
+   ],
+   "provides": [
+    "libchaquopy_java",
+    "chaquopy"
+   ]
+  },
+  {
+   "id": "llama-cpp",
+   "notice": "LLAMA-CPP.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2023-2026 The ggml authors"
+   ],
+   "provides": [
+    "libnova_local"
+   ]
+  },
+  {
+   "id": "nlohmann-json",
+   "notice": "NLOHMANN-JSON.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2013-2025 Niels Lohmann"
+   ],
+   "provides": [
+    "libnova_local"
+   ]
+  },
+  {
+   "id": "cpython-psf",
+   "notice": "CPYTHON-3.14.8.txt",
+   "license": "PSF-2.0",
+   "sentinels": [
+    "PSF"
+   ],
+   "provides": [
+    "libpython3.14",
+    "libpython3"
+   ]
+  },
+  {
+   "id": "ndk-libcxx",
+   "notice": null,
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "sentinels": [],
+   "provides": [
+    "libc++_shared"
+   ],
+   "note": "notice shipped as generated NDK-r27c-NOTICE / NOTICE.toolchain (hash-pinned in tools/android_public_stage.py)"
+  }
+ ],
+ "psf_modules": [
+  "_asyncio",
+  "_bisect",
+  "_codecs_cn",
+  "_codecs_hk",
+  "_codecs_iso2022",
+  "_codecs_jp",
+  "_codecs_kr",
+  "_codecs_tw",
+  "_csv",
+  "_heapq",
+  "_interpchannels",
+  "_interpqueues",
+  "_interpreters",
+  "_json",
+  "_lsprof",
+  "_multibytecodec",
+  "_pickle",
+  "_posixsubprocess",
+  "_queue",
+  "_random",
+  "_remote_debugging",
+  "_socket",
+  "_statistics",
+  "_struct",
+  "_xxtestfuzz",
+  "_zoneinfo",
+  "array",
+  "binascii",
+  "cmath",
+  "fcntl",
+  "math",
+  "mmap",
+  "resource",
+  "select",
+  "syslog",
+  "termios",
+  "unicodedata",
+  "xxlimited",
+  "xxlimited_35",
+  "xxsubtype"
+ ],
+ "platform_modules": [
+  "zlib"
+ ],
+ "embedded": [
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/importlib_resources",
+   "notices": [
+    {
+     "file": "IMPORTLIB-RESOURCES-5.10.2-LICENSE",
+     "sentinel": "Apache License"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/jaraco",
+   "notices": [
+    {
+     "file": "JARACO.CONTEXT-4.3.0-LICENSE",
+     "sentinel": "Copyright Jason R. Coombs"
+    },
+    {
+     "file": "JARACO.FUNCTOOLS-3.6.0-LICENSE",
+     "sentinel": "Copyright Jason R. Coombs"
+    },
+    {
+     "file": "JARACO.TEXT-3.7.0-LICENSE",
+     "sentinel": "Copyright Jason R. Coombs"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/more_itertools",
+   "notices": [
+    {
+     "file": "MORE-ITERTOOLS-9.1.0-LICENSE",
+     "sentinel": "Copyright (c) 2012 Erik Rose"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/packaging",
+   "notices": [
+    {
+     "file": "PACKAGING-23.1-LICENSE",
+     "sentinel": "LICENSE.APACHE"
+    },
+    {
+     "file": "PACKAGING-23.1-LICENSE.APACHE",
+     "sentinel": "Apache License"
+    },
+    {
+     "file": "PACKAGING-23.1-LICENSE.BSD",
+     "sentinel": "Copyright (c) Donald Stufft and individual contributors."
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/platformdirs",
+   "notices": [
+    {
+     "file": "PLATFORMDIRS-2.6.2-LICENSE",
+     "sentinel": "Copyright (c) 2010-202x The platformdirs developers"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/typing_extensions.pyc",
+   "notices": [
+    {
+     "file": "TYPING-EXTENSIONS-4.4.0-LICENSE",
+     "sentinel": "Python Software Foundation"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "pkg_resources/_vendor/zipp.pyc",
+   "notices": [
+    {
+     "file": "ZIPP-3.7.0-LICENSE",
+     "sentinel": "Copyright Jason R. Coombs"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "setuptools-68.2.2.dist-info",
+   "notices": [
+    {
+     "file": "SETUPTOOLS-68.2.2.txt",
+     "sentinel": "Permission is hereby granted"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "java/_vendor/elftools",
+   "notices": [
+    {
+     "file": "PYELFTOOLS-0.26.txt",
+     "sentinel": "public domain"
+    },
+    {
+     "file": "CONSTRUCT-BUNDLED-PYELFTOOLS-0.26.txt",
+     "sentinel": "Copyright (C) 2009 Tomer Filiba, 2010-2011 Corbin Simpson"
+    }
+   ]
+  },
+  {
+   "archive": "requirements-common.imy",
+   "prefix": "pypdf",
+   "notices": [
+    {
+     "file": "PYPDF-6.21.4.txt",
+     "sentinel": "Copyright (c) 2006-2008, Mathieu Fenniak"
+    }
+   ]
+  },
+  {
+   "archive": null,
+   "prefix": "assets/chaquopy/cacert.pem",
+   "notices": [
+    {
+     "file": "CERTIFI-2026.10.23.txt",
+     "sentinel": "Mozilla Public License"
+    }
+   ]
+  },
+  {
+   "archive": "bootstrap.imy",
+   "prefix": "java/_vendor/pyelftools-0.26.dist-info",
+   "notices": [
+    {
+     "file": "PYELFTOOLS-0.26.txt",
+     "sentinel": "public domain"
+    }
+   ]
+  },
+  {
+   "archive": "requirements-common.imy",
+   "prefix": "pypdf-6.21.4.dist-info",
+   "notices": [
+    {
+     "file": "PYPDF-6.21.4.txt",
+     "sentinel": "Copyright (c) 2006-2008, Mathieu Fenniak"
+    }
+   ]
+  }
+ ],
+ "generated_notices": {
+  "GPL-3.0.txt": "LICENSE",
+  "PROJECT-NOTICE.md": "NOTICE.md",
+  "NDK-r27c-NOTICE": "sha256:4d5224d1c0b54ffa88b0dc0088191638fdbb7227835095dfb98f7f66b416a323",
+  "NDK-r27c-NOTICE.toolchain": "sha256:cbe3237be53c0a819f8df6aac5358fdee848eee3b6571b4e2ca20767ebd7465e"
+ }
 }

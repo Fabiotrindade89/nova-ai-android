@@ -9,11 +9,11 @@ The index THIRD-PARTY-NOTICES.md never satisfies a requirement.
 import io
 import json
 import sys
+from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-GENERATED = ('GPL-3.0.txt', 'PROJECT-NOTICE.md', 'NDK-r27c-NOTICE', 'NDK-r27c-NOTICE.toolchain')
 
 
 def payload_names(apk):
@@ -29,6 +29,27 @@ def payload_names(apk):
             for m in ZipFile(io.BytesIO(apk.read(n))).namelist():
                 add(m)
     return names
+
+
+def embedded_python(apk):
+    """Top-level vendored packages inside the Chaquopy archives, as (archive, path)."""
+    found = set()
+    def tops(archive, depth_dirs):
+        zz = ZipFile(io.BytesIO(apk.read(f'assets/chaquopy/{archive}')))
+        for n in zz.namelist():
+            p = n.rstrip('/').split('/')
+            for d in depth_dirs:
+                k = len(d)
+                if p[:k] == d and len(p) > k:
+                    found.add((archive, '/'.join(d + [p[k]])))
+            if not depth_dirs and len(p) >= 1:
+                found.add((archive, p[0]))
+    tops('bootstrap.imy', [['pkg_resources', '_vendor']])
+    tops('bootstrap.imy', [['java', '_vendor']])
+    zz = ZipFile(io.BytesIO(apk.read('assets/chaquopy/bootstrap.imy')))
+    found.update(('bootstrap.imy', n.split('/')[0]) for n in zz.namelist() if n.split('/')[0].endswith('.dist-info'))
+    tops('requirements-common.imy', [])
+    return found
 
 
 def check(apk_path, root=ROOT):
@@ -53,9 +74,32 @@ def check(apk_path, root=ROOT):
             for s in c['sentinels']:
                 if s not in text:
                     errors.append(f"{c['id']}: {f} lacks required text {s!r}")
+        for name, want in req['generated_notices'].items():
+            if name not in shipped:
+                errors.append(f'generated notice missing from APK: {name}')
+            elif want.startswith('sha256:'):
+                if sha256(shipped[name]).hexdigest() != want[7:]:
+                    errors.append(f'generated notice has unexpected hash: {name}')
+            elif (root / want).read_bytes() != shipped[name]:
+                errors.append(f'generated notice differs from {want}: {name}')
         for n in shipped:
-            if n not in GENERATED and not (notices / n).is_file():
+            if n not in req['generated_notices'] and not (notices / n).is_file():
                 errors.append(f'shipped notice not in repository: {n}')
+        covered = {(e['archive'], e['prefix']) for e in req['embedded'] if e['archive']}
+        found = embedded_python(apk)
+        for archive, path in sorted(found - covered):
+            if not path.endswith('/__init__.pyc') and path != '__init__.pyc':
+                errors.append(f'embedded package without notice mapping: {archive}:{path}')
+        names = set(apk.namelist())
+        for e in req['embedded']:
+            present = e['prefix'] in names if e['archive'] is None else (e['archive'], e['prefix']) in found
+            if not present:
+                continue
+            for nt in e['notices']:
+                if nt['file'] not in shipped:
+                    errors.append(f"{e['prefix']}: notice {nt['file']} missing from APK")
+                elif nt['sentinel'] not in shipped[nt['file']].decode('utf-8', 'replace'):
+                    errors.append(f"{e['prefix']}: {nt['file']} lacks required text {nt['sentinel']!r}")
     return errors
 
 

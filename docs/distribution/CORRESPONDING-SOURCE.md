@@ -23,3 +23,18 @@ Local patches: NOVA applies none to CPython, HACL*, libmpdec or Expat. The only 
 Access obligation: GPL v3 sections 1 and 6 need the Corresponding Source offered with each binary. The GitHub release for v1.1.3 carries the source tarball, the llama.cpp tarball and the build instructions in the distribution ZIP; third-party component sources are referenced by version above rather than mirrored. Whether referencing (instead of mirroring) satisfies the applicable terms for each component is a question for legal review.
 
 Mechanical check: `python tools/check_notices.py <apk>`.
+
+## Coverage of `tools/check_notices.py` (2026-12-09)
+
+Verified by the tool (and by tests with negative controls):
+- every `.so` in `lib/`, `bootstrap-native/` and the stdlib archive maps to a component in `notice-requirements.json`; each component's notice is in `assets/licenses/`, identical to the repository copy, and contains that component's own sentinel text (the index file never counts);
+- generated notices: `GPL-3.0.txt` and `PROJECT-NOTICE.md` equal `LICENSE` and `NOTICE.md`; both NDK r27c notices (`NOTICE`, `NOTICE.toolchain`) are present with the SHA-256 pinned in `tools/android_public_stage.py`;
+- embedded pure-Python packages: every vendored package under `pkg_resources/_vendor` and `java/_vendor`, `setuptools`, `pyelftools`/`construct`, `pypdf` and the CA bundle `cacert.pem` maps to its notice(s); a new unmapped vendored package fails the check.
+
+Result on the published APK (unchanged): one failure, the missing `HACL-STAR-MIT.txt`; everything above passes.
+
+Documented limitations (not verified):
+- the tool checks presence and exact text of notices, not that a license is the legally correct one for the code, nor that component versions match the notice file names;
+- pure-Python stdlib modules (`stdlib-common.imy`) are assumed to be covered by the CPython/PSF notice; code statically linked inside `libnova_local.so` and `libpython3.14.so` is not scanned for further bundled components (llama.cpp's own vendored code is taken from its single MIT notice);
+- `classes.dex` (Chaquopy and NOVA classes) and `res/` are not inspected for third-party content;
+- the `.so` name map is keyed on file names; a renamed library would need a map update (an unmapped name fails the check).
