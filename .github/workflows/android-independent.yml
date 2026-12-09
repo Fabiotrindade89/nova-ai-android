@@ -57,6 +57,8 @@ jobs:
       - name: Build and verify the unsigned APK
         shell: bash
         run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          python tools/normalize_build_mtimes.py "$PWD" "$SOURCE_DATE_EPOCH"
           gradle -p android-prototype :app:assembleRelease --no-daemon --max-workers=2
           apk=android-prototype/app/build/outputs/apk/release/app-release-unsigned.apk
           tools="$ANDROID_HOME/build-tools/35.0.0"
