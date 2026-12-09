@@ -1,5 +1,7 @@
 # NOVA AI
 
+*A [Trinverge Labs](https://github.com/trinverge-labs) project.*
+
 **Your AI assistant on Android — local first, online when you choose.**
 
 NOVA AI is an independent, open-source Android project exploring how useful AI can run directly on a smartphone, without requiring a cloud subscription or a separate Termux session for normal app use.
