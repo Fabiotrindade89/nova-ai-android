@@ -105,6 +105,16 @@ class BuildWiringTests(unittest.TestCase):
         self.assertIn("path: bundle/", evidence)
         self.assertNotIn('cp "$RUNNER_TEMP/u2.apk" "$out', text)
 
+    def test_candidate_collect_step_has_no_errexit_blind_and_lists(self):
+        """`a && b` hides a failure of `a` from errexit; each command must stand alone."""
+        step = (ROOT / ".github/workflows/android-candidate.yml").read_text().split("- name: Collect bundle")[1].split("- name:")[0]
+        self.assertIn("set -euo pipefail", step)
+        for line in step.splitlines():
+            if line.strip().startswith(("unzip ", "cp ", "git archive")):
+                self.assertNotIn("&&", line, line)
+                self.assertNotIn("||", line, line)
+        self.assertIn('unzip -q -o "$RUNNER_TEMP/u2.apk"', step)
+
     def test_reproducibility_workflow_has_no_secrets_or_release(self):
         text = (ROOT / ".github/workflows/android-reproducibility.yml").read_text()
         for forbidden in ("secrets.", "gh release", "apksigner", "contents: write"):
