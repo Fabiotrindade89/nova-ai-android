@@ -39,8 +39,18 @@ Documented limitations (not verified):
 - `classes.dex` (Chaquopy and NOVA classes) and `res/` are not inspected for third-party content;
 - the `.so` name map is keyed on file names; a renamed library would need a map update (an unmapped name fails the check).
 
-## Items registered for the final reconciliation of the candidate build (not resolved here)
-Identified by the independent review; to be settled against the exact candidate APK and its sources, not assumed from this document:
-1. **mimalloc** - confirm the notice shipped (`MIMALLOC-2.1.2-LICENSE.txt`) matches the version and copyright of the copy bundled in CPython 3.14.8 (`Objects/mimalloc`); the version is currently "Referenced", not re-derived.
-2. **Tabler Icons** - confirm the notice (`TABLER-ICONS.txt`) against the icons actually embedded in `index.html` (version, copyright, scope).
-3. **KaRaMeL attribution** - the HACL* sources in CPython are generated with KaRaMeL; an additional attribution was identified by the reviewer. Determine from the CPython/HACL* sources whether a separate notice text is required and add it with its exact text if so. The current `HACL-STAR-MIT.txt` covers only the MIT header carried by the HACL* files.
+## Phase C resolution of the registered items (2026-12-09, against exact sources)
+| Item | Source checked | Result | Action |
+|---|---|---|---|
+| mimalloc | CPython v3.14.8 `Include/internal/mimalloc/mimalloc.h` (`MI_MALLOC_VERSION 212` = 2.1.2); upstream `microsoft/mimalloc` tag v2.1.2 `LICENSE` | shipped `MIMALLOC-2.1.2-LICENSE.txt` is byte-identical to upstream v2.1.2 LICENSE (2018-2021 Microsoft Corporation, Daan Leijen). The CPython source file headers say "2018-2023, Microsoft Research, Daan Leijen" and point to the LICENSE file | none; header wording difference recorded as a legal-review question |
+| Tabler Icons | upstream LICENSE in tags v1.0.0 .. v3.56.0 and main; the 4 icons (menu-2, edit, plus, arrow-up) embedded in `index.html` | the shipped text differed from upstream in one phrase: "NEGLIGENCE OR OTHERWISE" instead of "TORT OR OTHERWISE" (every upstream tag reads TORT). Copyright "2020-2026" matches tags v3.40.0+. The icon release actually used was never recorded | notice and `docs/third_party/TABLER_ICONS_LICENSE.md` replaced by the exact upstream text |
+| KaRaMeL | CPython v3.14.8 `Modules/_hacl/include/krml/**` (7 headers); hacl-star `8ba599b2…` `dist/karamel/include/krml/lowstar_endianness.h` identical to CPython's | all 7 headers carry "Copyright (c) INRIA and Microsoft Corporation. All rights reserved. Licensed under the Apache 2.0 and MIT Licenses."; no such attribution was shipped | new `KARAMEL-KRMLLIB-NOTICE.txt` (verbatim attribution + Apache 2.0 text from hacl-star LICENSE at the pinned revision; MIT alternative = `HACL-STAR-MIT.txt`). The KaRaMeL repository's current `LICENSE-MIT` says "Copyright (c) 2024 Eurydice Contributors"; it was deliberately NOT used because nothing shows it applies to these headers |
+
+The checker run on the published APK (unchanged) now reports three real findings: HACL notice missing, KaRaMeL notice missing, Tabler text differs from the repository copy.
+
+## Pending legal questions (not resolved by engineering)
+1. Does shipping the Apache 2.0 text plus a pointer to the MIT text satisfy the "Apache 2.0 and MIT" dual statement in the krml headers, and which alternative should the project designate?
+2. Is a corrective notice enough for the already-distributed 1.1.3 copies (HACL, KaRaMeL, Tabler wording), per HISTORICAL-DISTRIBUTION-PROPOSAL.md?
+3. mimalloc: LICENSE (2018-2021 Microsoft Corporation) versus source headers (2018-2023 Microsoft Research); CPython ships the LICENSE text.
+4. Source-offer adequacy of referencing (not mirroring) third-party sources; Chaquopy patch set and the beeware dependency archives were not re-derived.
+5. Tabler: which upstream release the embedded icons came from was not recorded.

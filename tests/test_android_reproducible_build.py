@@ -81,6 +81,13 @@ class BuildWiringTests(unittest.TestCase):
             self.assertIn("SOURCE_DATE_EPOCH", text, name)
             self.assertLess(text.index("normalize_build_mtimes.py"), text.index("gradle -p"), name)
 
+    def test_candidate_workflow_is_unsigned_secretless_and_normalized(self):
+        text = (ROOT / ".github/workflows/android-candidate.yml").read_text()
+        for forbidden in ("secrets.", "gh release", "apksigner", "contents: write", "keytool"):
+            self.assertNotIn(forbidden, text)
+        self.assertLess(text.index("normalize_build_mtimes.py"), text.index("gradle -p"))
+        self.assertIn("check_notices.py", text)
+
     def test_reproducibility_workflow_has_no_secrets_or_release(self):
         text = (ROOT / ".github/workflows/android-reproducibility.yml").read_text()
         for forbidden in ("secrets.", "gh release", "apksigner", "contents: write"):

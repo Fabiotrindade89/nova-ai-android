@@ -144,6 +144,28 @@ class NoticeReconciliationTests(unittest.TestCase):
     def test_intact_embedded_notices_pass(self):
         self.assertEqual(self.run_check(), [])
 
+    def test_tabler_notice_is_upstream_text(self):
+        text = (NOTICES / "TABLER-ICONS.txt").read_text(encoding="utf-8")
+        self.assertIn("TORT OR OTHERWISE", text)
+        self.assertNotIn("NEGLIGENCE OR OTHERWISE", text)
+        self.assertEqual(text, (ROOT / "docs/third_party/TABLER_ICONS_LICENSE.md").read_text(encoding="utf-8"))
+
+    def test_wrong_tabler_wording_is_detected(self):
+        text = (NOTICES / "TABLER-ICONS.txt").read_text(encoding="utf-8").replace("TORT OR OTHERWISE", "NEGLIGENCE OR OTHERWISE")
+        self.assertDetected(self.run_check(overrides={"TABLER-ICONS.txt": text.encode()}), "tabler-icons")
+
+    def test_missing_karamel_mimalloc_or_tabler_notice_is_detected(self):
+        for name, comp in (("KARAMEL-KRMLLIB-NOTICE.txt", "karamel-krmllib"), ("MIMALLOC-2.1.2-LICENSE.txt", "mimalloc"), ("TABLER-ICONS.txt", "tabler-icons")):
+            with self.subTest(name):
+                self.assertDetected(self.run_check(drop=(name,)), comp, "missing")
+
+    def test_karamel_notice_carries_attribution_and_apache_text(self):
+        text = (NOTICES / "KARAMEL-KRMLLIB-NOTICE.txt").read_text(encoding="utf-8")
+        for needle in ("Copyright (c) INRIA and Microsoft Corporation. All rights reserved.",
+                       "Licensed under the Apache 2.0 and MIT Licenses.", "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION",
+                       "8ba599b2f6c9701b3dc961db895b0856a2210f76", "HACL-STAR-MIT.txt"):
+            self.assertIn(needle, text)
+
     def test_hacl_text_is_exact_mit_with_both_copyrights(self):
         text = (NOTICES / "HACL-STAR-MIT.txt").read_text(encoding="utf-8")
         for needle in ("MIT License", "Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation",
