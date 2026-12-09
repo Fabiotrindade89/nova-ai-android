@@ -60,6 +60,11 @@ with ZipFile(Path(sys.argv[1])) as apk:
     if required - set(apk.namelist()):
         raise SystemExit('A required payload or notice is missing')
     inspect(apk)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import check_notices
+    notice_errors = check_notices.check(sys.argv[1])
+    if notice_errors:
+        raise SystemExit('Notice reconciliation failed: ' + '; '.join(notice_errors))
     src = Path('android-prototype/app/src/main')
     for asset in (src / 'assets').rglob('*'):
         if asset.is_file():

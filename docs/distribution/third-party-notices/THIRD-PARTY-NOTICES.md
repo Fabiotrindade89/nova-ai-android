@@ -1,6 +1,6 @@
 # NOVA AI 1.1.3 — inventory and notice review
 
-**Status: inventory of the archived APK, pending final reconciliation against the independent public build.** The distribution build packs these notices and verifies the exact notices supplied by the installed Android NDK.
+**Status: component-to-notice map in `../notice-requirements.json`, enforced by `tools/check_notices.py` and `tests/test_third_party_notices.py`. Not a legal review.** The distribution build packs these notices and verifies the exact notices supplied by the installed Android NDK.
 
 | Scope | Component and evidence | License / notice |
 | --- | --- | --- |
@@ -11,7 +11,8 @@
 | Android Python runtime | Chaquopy 17.2.0 tag `1f63c93d8beaf7062fbe51888ab9235475df3bb8` | MIT. Use tagged sources including the runtime build recipes and patches. |
 | Android Python runtime | CPython 3.14.8 | PSF v2 and historical terms with incorporated notices from the exact CPython tag. Confirm license coverage for the final stdlib set and C extension modules. |
 | CPython Android dependencies | bzip2 1.0.8, libffi 3.4.4, OpenSSL 3.5.9, SQLite 3.53.4, XZ/liblzma 5.4.6 | Matching versions in the CPython Android dependency recipe. Upstream bzip2 and libffi license texts, Apache 2.0 for OpenSSL, SQLite public-domain statement, XZ notice identifying liblzma as public domain. |
-| CPython bundled code | Expat 2.8.5, libmpdec 2.5.1, mimalloc 2.1.2, HACL and other stdlib code | Expat COPYING and CPython 3.14.8 incorporated notices, with the referenced mimalloc MIT license. Confirm components linked in the final build. |
+| CPython bundled code | Expat 2.8.5, libmpdec 2.5.1 (versions read from the CPython v3.14.8 tag), mimalloc 2.1.2 and other stdlib code | Expat COPYING and CPython 3.14.8 incorporated notices, with the referenced mimalloc MIT license. |
+| CPython bundled code | HACL* (hacl-star revision `8ba599b2f6c9701b3dc961db895b0856a2210f76`) in the `_md5`, `_sha1`, `_sha2`, `_sha3`, `_blake2` and `_hmac` modules | MIT, copyright INRIA, CMU and Microsoft Corporation (2016-2022) and HACL* Contributors (2022-2023). Full text in `HACL-STAR-MIT.txt`. The CPython incorporated-notices file does **not** carry it; it was missing from the 1.1.3 distribution and is added from 1.1.3 follow-up builds on. |
 | CPython extensions | Zstandard 1.5.7 in `_zstd` | BSD text for the corresponding upstream release and CPython's separate binding attribution. |
 | Runtime TLS trust | certifi 2026.10.23 | MPL 2.0. Archived trust bundle matches the Chaquopy 17.2.0 tag byte for byte. Preserve notice and access to its corresponding covered sources. |
 | Python app requirements | pypdf 6.21.4 | BSD-3-Clause, present in APK and extracted for the review. |

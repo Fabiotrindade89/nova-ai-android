@@ -1,0 +1,32 @@
+HACL* (High Assurance Cryptographic Library) - MIT License notice
+=================================================================
+Incorporated in CPython 3.14.8 (Modules/_hacl/) and therefore in the Python runtime
+shipped by NOVA AI: the _md5, _sha1, _sha2, _sha3, _blake2 and _hmac extension modules.
+Upstream: https://github.com/hacl-star/hacl-star/ (revision 8ba599b2f6c9701b3dc961db895b0856a2210f76,
+recorded in Modules/_hacl/refresh.sh of the CPython v3.14.8 tag).
+The text below is copied verbatim from the license header carried identically by the
+33 HACL* generated source files in CPython v3.14.8 Modules/_hacl/ (comment markers removed).
+-----------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation
+Copyright (c) 2022-2023 HACL* Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
