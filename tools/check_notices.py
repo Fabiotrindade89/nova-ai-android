@@ -98,7 +98,10 @@ def check(apk_path, root=ROOT):
             for nt in e['notices']:
                 if nt['file'] not in shipped:
                     errors.append(f"{e['prefix']}: notice {nt['file']} missing from APK")
-                elif nt['sentinel'] not in shipped[nt['file']].decode('utf-8', 'replace'):
+                    continue
+                if (notices / nt['file']).read_bytes() != shipped[nt['file']]:
+                    errors.append(f"{e['prefix']}: {nt['file']} differs from repository copy")
+                if nt['sentinel'] not in shipped[nt['file']].decode('utf-8', 'replace'):
                     errors.append(f"{e['prefix']}: {nt['file']} lacks required text {nt['sentinel']!r}")
     return errors
 

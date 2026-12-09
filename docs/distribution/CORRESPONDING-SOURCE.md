@@ -38,3 +38,9 @@ Documented limitations (not verified):
 - pure-Python stdlib modules (`stdlib-common.imy`) are assumed to be covered by the CPython/PSF notice; code statically linked inside `libnova_local.so` and `libpython3.14.so` is not scanned for further bundled components (llama.cpp's own vendored code is taken from its single MIT notice);
 - `classes.dex` (Chaquopy and NOVA classes) and `res/` are not inspected for third-party content;
 - the `.so` name map is keyed on file names; a renamed library would need a map update (an unmapped name fails the check).
+
+## Items registered for the final reconciliation of the candidate build (not resolved here)
+Identified by the independent review; to be settled against the exact candidate APK and its sources, not assumed from this document:
+1. **mimalloc** - confirm the notice shipped (`MIMALLOC-2.1.2-LICENSE.txt`) matches the version and copyright of the copy bundled in CPython 3.14.8 (`Objects/mimalloc`); the version is currently "Referenced", not re-derived.
+2. **Tabler Icons** - confirm the notice (`TABLER-ICONS.txt`) against the icons actually embedded in `index.html` (version, copyright, scope).
+3. **KaRaMeL attribution** - the HACL* sources in CPython are generated with KaRaMeL; an additional attribution was identified by the reviewer. Determine from the CPython/HACL* sources whether a separate notice text is required and add it with its exact text if so. The current `HACL-STAR-MIT.txt` covers only the MIT header carried by the HACL* files.

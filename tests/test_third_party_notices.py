@@ -115,6 +115,35 @@ class NoticeReconciliationTests(unittest.TestCase):
     def test_certifi_notice_required_for_ca_bundle(self):
         self.assertDetected(self.run_check(drop=("CERTIFI-2026.10.23.txt",)), "cacert.pem", "missing")
 
+    def truncated_keeping_sentinel(self, name, sentinel):
+        text = (NOTICES / name).read_text(encoding="utf-8")
+        end = text.index(sentinel) + len(sentinel)
+        cut = text[:end].encode()
+        self.assertLess(len(cut), len(text.encode()))
+        return cut
+
+    def test_truncated_pypdf_notice_with_sentinel_is_detected(self):
+        s = "Copyright (c) 2006-2008, Mathieu Fenniak"
+        errors = self.run_check(overrides={"PYPDF-6.21.4.txt": self.truncated_keeping_sentinel("PYPDF-6.21.4.txt", s)})
+        self.assertDetected(errors, "pypdf", "differs from repository copy")
+
+    def test_truncated_certifi_notice_with_sentinel_is_detected(self):
+        s = "Mozilla Public License"
+        errors = self.run_check(overrides={"CERTIFI-2026.10.23.txt": self.truncated_keeping_sentinel("CERTIFI-2026.10.23.txt", s)})
+        self.assertDetected(errors, "cacert.pem", "differs from repository copy")
+
+    def test_every_embedded_notice_is_compared_byte_for_byte(self):
+        req = json.loads(REQ.read_text(encoding="utf-8"))
+        for e in req["embedded"]:
+            for nt in e["notices"]:
+                with self.subTest(prefix=e["prefix"], file=nt["file"]):
+                    cut = self.truncated_keeping_sentinel(nt["file"], nt["sentinel"])
+                    errors = self.run_check(overrides={nt["file"]: cut}, bootstrap=(e["prefix"] + "/x.pyc",) if e["archive"] == "bootstrap.imy" else ("pkg_resources/_vendor/zipp.pyc",))
+                    self.assertTrue(any("differs from repository copy" in err for err in errors), errors)
+
+    def test_intact_embedded_notices_pass(self):
+        self.assertEqual(self.run_check(), [])
+
     def test_hacl_text_is_exact_mit_with_both_copyrights(self):
         text = (NOTICES / "HACL-STAR-MIT.txt").read_text(encoding="utf-8")
         for needle in ("MIT License", "Copyright (c) 2016-2022 INRIA, CMU and Microsoft Corporation",
