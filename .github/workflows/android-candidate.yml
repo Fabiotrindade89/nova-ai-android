@@ -1,6 +1,8 @@
 name: NOVA Android candidate build (unsigned)
 # Builds the unsigned release APK twice from the exact commit, verifies it and uploads the
-# bytes with sources, notices and hashes for review. No signing, no secrets, no release.
+# hashes, logs and notices. No signing, no secrets, no release. The APK itself is uploaded ONLY if
+# the repository variable NOVA_CANDIDATE_APK_UPLOAD is 'true' (unset while the distribution HOLD
+# lasts): artifacts of a public repository can be downloaded by any signed-in GitHub user.
 on:
   push:
     branches: ['candidate/**']
@@ -45,7 +47,10 @@ jobs:
       - name: Install the pinned Android SDK components
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
       - name: Run offline regression
-        run: python evaluations/run_tests.py 2>&1 | tail -6 | tee "$RUNNER_TEMP/regression-tail.txt"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python evaluations/run_tests.py 2>&1 | tail -6 | tee "$RUNNER_TEMP/regression-tail.txt"
       - name: Stage audited inputs and release notices
         run: python tools/android_public_stage.py
       - name: Render the launcher assets
@@ -71,8 +76,10 @@ jobs:
       - name: Collect bundle
         shell: bash
         run: |
-          out=bundle; mkdir -p $out/notices-from-apk $out/logs
-          cp "$RUNNER_TEMP/u2.apk" "$out/NOVA-AI-1.1.3-v22-candidate-unsigned.apk"
+          set -euo pipefail
+          out=bundle; mkdir -p $out/notices-from-apk $out/logs apk-private
+          cp "$RUNNER_TEMP/u2.apk" "apk-private/NOVA-AI-1.1.3-v22-candidate-unsigned.apk"
+          sha256sum "$RUNNER_TEMP/u2.apk" | cut -d' ' -f1 > $out/logs/candidate-apk.sha256
           unzip -q -o "$RUNNER_TEMP/u2.apk" 'assets/licenses/*' -d "$RUNNER_TEMP/x" && cp -r "$RUNNER_TEMP/x/assets/licenses/." $out/notices-from-apk/
           git archive --format=tar --prefix="nova-ai-$GITHUB_SHA/" HEAD | gzip -n > "$out/NOVA-AI-source-$GITHUB_SHA.tar.gz"
           cp "$RUNNER_TEMP/llama.cpp.tar.gz" "$out/llama.cpp-9048bad8d6e3.tar.gz"
@@ -81,8 +88,16 @@ jobs:
           python tools/check_notices.py "$RUNNER_TEMP/u2.apk" > $out/logs/check-notices.txt
           (cd $out && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
           cat $out/SHA256SUMS
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - name: Upload hashes, logs and notices (no APK)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: nova-candidate-bundle
+          name: nova-candidate-evidence
           path: bundle/
-          retention-days: 14
+          retention-days: 7
+      - name: Upload the unsigned APK (only with explicit owner opt-in)
+        if: ${{ vars.NOVA_CANDIDATE_APK_UPLOAD == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nova-candidate-apk
+          path: apk-private/
+          retention-days: 1
