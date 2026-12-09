@@ -11,11 +11,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools/normalize_build_mtimes.py"
 EPOCH = 1796051890
-_spec = importlib.util.spec_from_file_location("normalize_build_mtimes", SCRIPT)
-tool = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(tool)
+tool = None
+if SCRIPT.is_file():
+    _spec = importlib.util.spec_from_file_location("normalize_build_mtimes", SCRIPT)
+    tool = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(tool)
+SHIPPED = "Developer build tooling not shipped in installed runtime"
 
 
+@unittest.skipUnless(tool is not None, SHIPPED)
 class NormalizeMtimesTests(unittest.TestCase):
     def run_tool(self, *args):
         out = io.StringIO()
@@ -64,6 +68,7 @@ class NormalizeMtimesTests(unittest.TestCase):
             self.assertEqual(self.run_tool(tmp).returncode, 2)
 
 
+@unittest.skipUnless(tool is not None, SHIPPED)
 class BuildWiringTests(unittest.TestCase):
     def test_gradle_sorts_and_verifies_build_json(self):
         text = (ROOT / "android-prototype/app/build.gradle").read_text()
