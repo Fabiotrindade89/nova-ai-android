@@ -81,6 +81,40 @@ class BuildWiringTests(unittest.TestCase):
             self.assertIn("SOURCE_DATE_EPOCH", text, name)
             self.assertLess(text.index("normalize_build_mtimes.py"), text.index("gradle -p"), name)
 
+    def test_candidate_workflow_is_unsigned_secretless_and_normalized(self):
+        text = (ROOT / ".github/workflows/android-candidate.yml").read_text()
+        for forbidden in ("secrets.", "gh release", "apksigner", "contents: write", "keytool"):
+            self.assertNotIn(forbidden, text)
+        self.assertLess(text.index("normalize_build_mtimes.py"), text.index("gradle -p"))
+        self.assertIn("check_notices.py", text)
+
+    def test_candidate_regression_step_cannot_be_masked_by_a_pipe(self):
+        text = (ROOT / ".github/workflows/android-candidate.yml").read_text()
+        step = text.split("- name: Run offline regression")[1].split("- name:")[0]
+        self.assertIn("shell: bash", step)
+        self.assertIn("set -euo pipefail", step)
+        self.assertLess(step.index("set -euo pipefail"), step.index("run_tests.py"))
+
+    def test_candidate_apk_upload_is_gated_and_not_in_the_evidence_bundle(self):
+        text = (ROOT / ".github/workflows/android-candidate.yml").read_text()
+        self.assertEqual(text.count("upload-artifact@"), 2)
+        gated = text.split("Upload the unsigned APK")[1]
+        self.assertIn("vars.NOVA_CANDIDATE_APK_UPLOAD == 'true'", gated)
+        self.assertIn("path: apk-private/", gated)
+        evidence = text.split("Upload hashes, logs and notices")[1].split("Upload the unsigned APK")[0]
+        self.assertIn("path: bundle/", evidence)
+        self.assertNotIn('cp "$RUNNER_TEMP/u2.apk" "$out', text)
+
+    def test_candidate_collect_step_has_no_errexit_blind_and_lists(self):
+        """`a && b` hides a failure of `a` from errexit; each command must stand alone."""
+        step = (ROOT / ".github/workflows/android-candidate.yml").read_text().split("- name: Collect bundle")[1].split("- name:")[0]
+        self.assertIn("set -euo pipefail", step)
+        for line in step.splitlines():
+            if line.strip().startswith(("unzip ", "cp ", "git archive")):
+                self.assertNotIn("&&", line, line)
+                self.assertNotIn("||", line, line)
+        self.assertIn('unzip -q -o "$RUNNER_TEMP/u2.apk"', step)
+
     def test_reproducibility_workflow_has_no_secrets_or_release(self):
         text = (ROOT / ".github/workflows/android-reproducibility.yml").read_text()
         for forbidden in ("secrets.", "gh release", "apksigner", "contents: write"):

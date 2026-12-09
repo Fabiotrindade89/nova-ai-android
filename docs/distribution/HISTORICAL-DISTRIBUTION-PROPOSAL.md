@@ -5,6 +5,9 @@ Status: PROPOSAL, not applied. Prepared by an engineering agent; not legal advic
 ## Finding
 The published APK ships the CPython runtime including HACL*-derived `_md5`, `_sha1`, `_sha2`, `_sha3`, `_blake2` and `_hmac`. HACL* is MIT-licensed and requires its copyright and permission notice to accompany copies. The APK's 35 notice files, and the distribution ZIP's identical set, lack that text. The earlier reconciliation passed because it searched a corpus that included the index file, which names HACL. `tools/check_notices.py` run on the published APK reports exactly this one failure.
 
+## Additional findings (Phase C)
+The same checker also reports the missing KaRaMeL attribution (`KARAMEL-KRMLLIB-NOTICE.txt`) and a Tabler notice whose wording differs from upstream ("NEGLIGENCE" instead of "TORT"). Treat them together with HACL in the options below.
+
 ## Options
 1. **Corrective notice, no binary change.** Add `HACL-STAR-MIT.txt` as a separate asset to the v1.1.3 release page and repository, plus a note in the release text. Fast, free, leaves the historical hash untouched; the installed copies would still lack the file inside the APK.
 2. **Next build carries it.** Include the notice in the next signed build (this PR already stages it) and say so in its changelog. Requires a new release and signature: owner decision, not part of this task.

@@ -172,6 +172,39 @@
     "libc++_shared"
    ],
    "note": "notice shipped as generated NDK-r27c-NOTICE / NOTICE.toolchain (hash-pinned in tools/android_public_stage.py)"
+  },
+  {
+   "id": "karamel-krmllib",
+   "notice": "KARAMEL-KRMLLIB-NOTICE.txt",
+   "license": "Apache-2.0 OR MIT",
+   "sentinels": [
+    "Copyright (c) INRIA and Microsoft Corporation. All rights reserved.",
+    "Licensed under the Apache 2.0 and MIT Licenses.",
+    "Apache License"
+   ],
+   "provides": [],
+   "note": "krml headers compiled into the HACL* modules; MIT alternative is HACL-STAR-MIT.txt"
+  },
+  {
+   "id": "mimalloc",
+   "notice": "MIMALLOC-2.1.2-LICENSE.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2018-2021 Microsoft Corporation, Daan Leijen"
+   ],
+   "provides": [],
+   "note": "statically part of libpython (CPython Objects/mimalloc, MI_MALLOC_VERSION 212)"
+  },
+  {
+   "id": "tabler-icons",
+   "notice": "TABLER-ICONS.txt",
+   "license": "MIT",
+   "sentinels": [
+    "Copyright (c) 2020-2026 Paweł Kuna",
+    "TORT OR OTHERWISE"
+   ],
+   "provides": [],
+   "note": "4 SVG icons embedded in assets/index.html"
   }
  ],
  "psf_modules": [
