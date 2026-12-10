@@ -1,18 +1,20 @@
 # Install NOVA AI on Android / Instalar no Android
 
-## Official release
+## Historical release — binary distribution on HOLD
 
 - Version: 1.1.3 (build 22), released 2026-11-30.
 - Device requirements: Android 8.0+ (API 26), ARM64 (arm64-v8a).
 - APK: approximately 30 MB; downloaded local models require additional storage and RAM.
 - Public package: `pt.novaai.oppo.publicrelease`.
 
-[Download APK](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3/NOVA-AI-1.1.3-v22-public.apk) · [Release, source bundle and checksums](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3)
+The historical release was moved to draft on 10 December 2026. Do not seek or redistribute copies from other sources. [Release assurance status](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Historical source and correction notice](distribution/2026-12-09-CORRECTION-NOTICE.md)
 
-## Installation / Instalação
+## Historical installation procedure / Procedimento histórico de instalação
 
-1. Open the official release page and download the APK (not the source ZIP).
-2. Verify the SHA-256 if possible using the value below.
+This procedure is retained for documentation, not as a recommendation to obtain or install the withdrawn APK.
+
+1. Review the current release assurance status and correction notice.
+2. For a previously obtained copy, verify the SHA-256 using the value below; a matching hash does not establish legal compliance or approval for distribution.
 3. Open the APK through your Android file manager. Android may ask permission for that specific app to install unknown apps. Only allow installation from a trusted source; keep system protections enabled and remove that permission afterwards.
 4. Launch NOVA AI. Use its local model controls to select a compatible GGUF model stored on the device. Models are not bundled and must be obtained separately from a trusted source with an appropriate license.
 5. For offline use, test with connectivity disabled after model setup. Online inference is optional and may involve provider fees and data transmission.
@@ -42,7 +44,7 @@ Windows PowerShell:
 Get-FileHash .\NOVA-AI-1.1.3-v22-public.apk -Algorithm SHA256
 ```
 
-If the hash differs, do not install the file. The release page also records the distribution certificate fingerprint.
+If the hash differs, do not install the file. The historical distribution certificate SHA-256 fingerprint is `285820b818eec504aad17ee9b8d72b9e60d745e6390acd1291e6e0316741167c`.
 
 ## Support and compatibility
 
@@ -52,4 +54,4 @@ For issues, provide device model, Android version, NOVA version, selected local 
 
 ## Português
 
-Descarrega a APK oficial, verifica a compatibilidade ARM64 e Android 8+, confirma o hash quando possível e instala através do gestor de ficheiros. A aplicação não inclui modelos GGUF: tens de obter um modelo compatível separadamente. A utilização online é facultativa e pode ter custos. Não partilhes chaves, conversas privadas ou dados pessoais ao reportar problemas.
+A distribuição binária encontra-se suspensa. As instruções acima são históricas; não constituem uma recomendação para descarregar ou instalar a APK retirada. Consulta o aviso de correção e a issue #9. A aplicação não inclui modelos GGUF: tens de obter um modelo compatível separadamente. A utilização online é facultativa e pode ter custos. Não partilhes chaves, conversas privadas ou dados pessoais ao reportar problemas.
