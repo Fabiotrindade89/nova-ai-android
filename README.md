@@ -6,11 +6,11 @@
 
 NOVA AI is an independent, open-source Android project exploring how useful AI can run directly on a smartphone, without requiring a cloud subscription or a separate Termux session for normal app use.
 
-[**Review NOVA AI 1.1.3 release status**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Release notes and checksums](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Roadmap](ROADMAP.md) · [Português](#português)
+[**Review NOVA AI 1.1.3 release status**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Historical source and correction notice](docs/distribution/2026-12-09-CORRECTION-NOTICE.md) · [Roadmap](ROADMAP.md) · [Português](#português)
 
-**Current public release:** 1.1.3 (build 22), published 30 November 2026. Android 8.0+ (API 26), ARM64. APK: approximately 30 MB. Models are not bundled.
+**Historical public release:** 1.1.3 (build 22), published 30 November 2026. Android 8.0+ (API 26), ARM64. APK: approximately 30 MB. Models are not bundled.
 
-**Release assurance:** approved with caveats; further binary distribution and promotion remain on hold pending [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9). The existing release remains available for reference; no new binary is authorized.
+**Release assurance:** approved with caveats; further binary distribution and promotion remain on hold pending [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9). The historical binary release was moved to draft on 10 December 2026; its source tag and correction notice remain available. No binary distribution is authorized.
 
 ## What you can do today
 
@@ -23,12 +23,9 @@ NOVA AI is an independent, open-source Android project exploring how useful AI c
 
 NOVA is an early public release, not a fully validated replacement for every cloud assistant. Local performance and model compatibility depend on your phone, available memory, storage and model. No paid NOVA subscription is required; external providers may charge for their services.
 
-## Installation reference (existing release)
+## Distribution status
 
-1. Review the [release assurance status](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) and the [existing release notes](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) before deciding whether to use the existing APK.
-2. Check that your device supports Android 8.0 or later and ARM64. Read the [installation and verification guide](docs/INSTALL.md).
-3. Install the APK, select a compatible local GGUF model and follow the in-app setup. Local inference needs a model stored on your device.
-4. Online inference is optional; configure your own provider access only if you choose to use it.
+Binary downloads are suspended pending [release assurance issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9). For historical source and license information, consult the [source tag](https://github.com/Fabiotrindade89/nova-ai-android/tree/v1.1.3) and [correction notice](docs/distribution/2026-12-09-CORRECTION-NOTICE.md). The installation guide describes historical procedures, not a recommendation to obtain the withdrawn binary.
 
 The public package is `pt.novaai.oppo.publicrelease`. It is separate from the original personal installation. Do not expect data or settings to migrate automatically.
 
@@ -48,7 +45,7 @@ The public package is `pt.novaai.oppo.publicrelease`. It is separate from the or
 - [GitHub Actions](https://github.com/Fabiotrindade89/nova-ai-android/actions) — automated checks; these are not a substitute for device testing.
 - [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md) — how to help or report problems.
 
-The source is available under [GNU GPL v3](LICENSE); see also [third-party notices](docs/distribution/third-party-notices/THIRD-PARTY-NOTICES.md). The release includes the distribution source bundle. No private signing keys, personal data or model weights are distributed.
+The source is available under [GNU GPL v3](LICENSE); see also [third-party notices](docs/distribution/third-party-notices/THIRD-PARTY-NOTICES.md). The historical source tag remains public; see the correction notice for source references and outstanding limitations. No private signing keys, personal data or model weights are distributed.
 
 To run offline regression checks from a fresh source checkout:
 
@@ -71,9 +68,9 @@ NOVA AI is an independent project, not affiliated with any model provider.
 
 A versão pública 1.1.3 (build 22) foi lançada em 30 de novembro de 2026. Permite conversar com modelos GGUF compatíveis no próprio telemóvel e utilizar modelos online através da OpenRouter, se o utilizador optar por isso. Não exige uma subscrição NOVA nem uma sessão Termux separada durante a utilização normal.
 
-[**Consultar estado da release**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Release existente](https://github.com/Fabiotrindade89/nova-ai-android/releases/tag/v1.1.3) · [Instruções de instalação](docs/INSTALL.md) · [Histórico](CHANGELOG.md) · [Plano de desenvolvimento](ROADMAP.md)
+[**Consultar estado da release**](https://github.com/Fabiotrindade89/nova-ai-android/issues/9) · [Código-fonte histórico e aviso de correção](docs/distribution/2026-12-09-CORRECTION-NOTICE.md) · [Instruções de instalação](docs/INSTALL.md) · [Histórico](CHANGELOG.md) · [Plano de desenvolvimento](ROADMAP.md)
 
-**Estado:** aprovada com ressalvas. A promoção e nova distribuição de binários estão suspensas até decisão registada na issue #9. A release existente permanece disponível para referência.
+**Estado:** aprovada com ressalvas. A promoção e nova distribuição de binários estão suspensas até decisão registada na issue #9. A release binária histórica foi convertida em rascunho em 10 de dezembro de 2026. A tag de código-fonte e o aviso de correção permanecem públicos.
 
 Requisitos: Android 8 ou superior, ARM64 e espaço adicional para os modelos. A instalação, o arranque, a interface, as definições, a conversa offline e a persistência após reinício foram validados num OPPO com Android 13. A utilização online foi confirmada manualmente pelo proprietário; os custos e a disponibilidade dos fornecedores não são garantidos. O desempenho depende do equipamento e do modelo. Os pedidos online podem transmitir dados ao fornecedor escolhido.
 
