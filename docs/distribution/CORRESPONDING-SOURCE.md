@@ -1,5 +1,7 @@
 # Corresponding Source reconciliation — NOVA AI 1.1.3 payload
 
+> **Binary distribution remains suspended.** See the [31 December source supplement](SOURCE-SUPPLEMENT.md) and [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9).
+
 Scope: the published APK `NOVA-AI-1.1.3-v22-public.apk` (SHA-256 `16f2d4002326241e057267b97849458a2b23baddc046d3b87fc29604dcb2c8de`). This document does not change that APK or its hash. "Verified" means read from the named source in the 2026-12-09 reconciliation; "Referenced" means taken from earlier project records and not re-derived. This is a technical inventory, not a legal opinion.
 
 | Component | Version / revision | How it enters the APK | Source access | Status |

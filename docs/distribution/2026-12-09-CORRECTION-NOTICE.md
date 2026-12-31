@@ -1,5 +1,7 @@
 # NOVA AI 1.1.3 (build 22) — distribution correction notice
 
+> **Binary distribution remains suspended.** See the [31 December source supplement](SOURCE-SUPPLEMENT.md) and [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9).
+
 Date: 2026-12-09. Applies to the historical public APK with SHA-256 `16f2d4002326241e057267b97849458a2b23baddc046d3b87fc29604dcb2c8de` and its distribution ZIP with SHA-256 `e1413c64a33dcc072de435b26c8cd09c10bd59a90f64ae129963b1bf0503fb73`. This is a supplemental notice; historical bytes, tag and signatures have not been changed. It is not a new binary release, a recommendation to download the historical APK, or a legal opinion.
 
 ## Corrected third-party notices

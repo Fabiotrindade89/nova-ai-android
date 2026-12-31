@@ -11,9 +11,9 @@ Each carries, verbatim:
   Copyright (c) INRIA and Microsoft Corporation. All rights reserved.
   Licensed under the Apache 2.0 and MIT Licenses.
 
-The MIT License alternative: see HACL-STAR-MIT.txt in this directory (MIT text of INRIA, CMU and
-Microsoft Corporation as carried by the HACL* files). The Apache License 2.0 alternative follows,
-copied from the LICENSE file of hacl-star at the revision above.
+The MIT text carried by HACL* is in HACL-STAR-MIT.txt. The Apache License 2.0
+text follows, copied from the LICENSE file of hacl-star at the revision above.
+Both texts are retained pending clarification of the header wording.
 ----------------------------------------------------------------------
 
                                  Apache License
