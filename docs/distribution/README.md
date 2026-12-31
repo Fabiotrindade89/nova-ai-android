@@ -1,5 +1,7 @@
 # NOVA AI 1.1.3 public distribution — build guide
 
+> **Binary distribution remains suspended.** See the [31 December source supplement](SOURCE-SUPPLEMENT.md) and [issue #9](https://github.com/Fabiotrindade89/nova-ai-android/issues/9).
+
 The public distribution uses package ID `pt.novaai.oppo.publicrelease`, version 1.1.3 (22), Android API 26+ and ARM64. This ID provides a separate installation and data directory. The release candidate restores the Android source for the existing 1.1.3 app and changes the packaging identity, native path metadata, 16 KiB alignment and notices.
 
 The Android HTML generated during staging has SHA-256 `e18ef23fca7617dd08213bd282eebfd5a8833de468ac70678e8ed8d349581666`. The build checks that the APK includes the staged asset bytes, normalized bytecode from the 16 staged Python modules and the native source fingerprints.

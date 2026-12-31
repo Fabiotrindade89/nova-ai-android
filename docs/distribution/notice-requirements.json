@@ -164,6 +164,13 @@
    ]
   },
   {
+   "id": "compiler-rt",
+   "notice": "LLVM-COMPILER-RT.txt",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "sentinels": ["The LLVM Project is under the Apache License v2.0 with LLVM Exceptions", "Apache License", "LLVM Exceptions"],
+   "provides": []
+  },
+  {
    "id": "ndk-libcxx",
    "notice": null,
    "license": "Apache-2.0 WITH LLVM-exception",
@@ -176,7 +183,7 @@
   {
    "id": "karamel-krmllib",
    "notice": "KARAMEL-KRMLLIB-NOTICE.txt",
-   "license": "Apache-2.0 OR MIT",
+   "license": "NOASSERTION",
    "sentinels": [
     "Copyright (c) INRIA and Microsoft Corporation. All rights reserved.",
     "Licensed under the Apache 2.0 and MIT Licenses.",

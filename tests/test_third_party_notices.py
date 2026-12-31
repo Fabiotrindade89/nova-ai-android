@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import shutil
+import tarfile
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -75,6 +76,25 @@ class NoticeReconciliationTests(unittest.TestCase):
 
     def assertDetected(self, errors, *words):
         self.assertTrue(any(all(w in e for w in words) for e in errors), errors)
+
+    def test_compiler_rt_source_and_license(self):
+        archive = NOTICES.parent / "sources/compiler-rt.tar.gz"
+        self.assertEqual(sha256(archive.read_bytes()).hexdigest(),
+                         "798fbc354945b2e2272df64bd1d840dc1462b54477ed317174ed51fd8cd8648d")
+        notice = "LLVM-COMPILER-RT.txt"
+        with tarfile.open(archive, "r:gz") as source:
+            self.assertEqual(source.extractfile("LICENSE.TXT").read(), (NOTICES / notice).read_bytes())
+            for path in ("CMakeLists.txt", "lib/builtins/cpu_model/aarch64.c", "lib/builtins/aarch64/lse.S"):
+                self.assertTrue(source.getmember(path).isfile())
+        self.assertDetected(self.run_check(drop=(notice,)), "compiler-rt", "missing")
+
+    def test_supplemental_attributions(self):
+        text = (NOTICES / "THIRD-PARTY-NOTICES.md").read_text(encoding="utf-8")
+        self.assertIn("2018-2023, Microsoft Research, Daan Leijen", text)
+        self.assertIn("v1.1.3-source/certifi-2026.10.23.tar.gz", text)
+        self.assertIn("LLVM-COMPILER-RT.txt", text)
+        components = json.loads(REQ.read_text(encoding="utf-8"))["components"]
+        self.assertEqual(next(c for c in components if c["id"] == "karamel-krmllib")["license"], "NOASSERTION")
 
     def test_complete_set_passes(self):
         self.assertEqual(self.run_check(), [])

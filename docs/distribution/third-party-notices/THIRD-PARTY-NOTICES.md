@@ -13,7 +13,7 @@
 | CPython Android dependencies | bzip2 1.0.8, libffi 3.4.4, OpenSSL 3.5.9, SQLite 3.53.4, XZ/liblzma 5.4.6 | Matching versions in the CPython Android dependency recipe. Upstream bzip2 and libffi license texts, Apache 2.0 for OpenSSL, SQLite public-domain statement, XZ notice identifying liblzma as public domain. |
 | CPython bundled code | Expat 2.8.5, libmpdec 2.5.1 (versions read from the CPython v3.14.8 tag), mimalloc 2.1.2 and other stdlib code | Expat COPYING and CPython 3.14.8 incorporated notices, with the referenced mimalloc MIT license. |
 | CPython bundled code | HACL* (hacl-star revision `8ba599b2f6c9701b3dc961db895b0856a2210f76`) in the `_md5`, `_sha1`, `_sha2`, `_sha3`, `_blake2` and `_hmac` modules | MIT, copyright INRIA, CMU and Microsoft Corporation (2016-2022) and HACL* Contributors (2022-2023). Full text in `HACL-STAR-MIT.txt`. The CPython incorporated-notices file does **not** carry it; it was missing from the 1.1.3 distribution and is added from 1.1.3 follow-up builds on. |
-| CPython bundled code | KaRaMeL `krmllib` headers (INRIA and Microsoft Corporation) compiled into the HACL* modules | Apache 2.0 and MIT dual notice in the headers; attribution and Apache text in `KARAMEL-KRMLLIB-NOTICE.txt`, MIT alternative in `HACL-STAR-MIT.txt`. Which alternative applies is a legal question (see CORRESPONDING-SOURCE.md). |
+| CPython bundled code | KaRaMeL `krmllib` headers (INRIA and Microsoft Corporation) compiled into the HACL* modules | Apache 2.0 and MIT dual notice in the headers; attribution and Apache text in `KARAMEL-KRMLLIB-NOTICE.txt`, MIT text in `HACL-STAR-MIT.txt`. Interpretation remains open (see CORRESPONDING-SOURCE.md). |
 | CPython extensions | Zstandard 1.5.7 in `_zstd` | BSD text for the corresponding upstream release and CPython's separate binding attribution. |
 | Runtime TLS trust | certifi 2026.10.23 | MPL 2.0. Archived trust bundle matches the Chaquopy 17.2.0 tag byte for byte. Preserve notice and access to its corresponding covered sources. |
 | Python app requirements | pypdf 6.21.4 | BSD-3-Clause, present in APK and extracted for the review. |
@@ -31,3 +31,26 @@ For Installation Information, apply the conditions in section 6 for a User Produ
 Before approving the notice set, reconcile every native link input, Android metadata and Java/Dex component, asset, transitive Python package and stdlib C extension against the successful build and record full source references and component-specific placement obligations. The archived binary provides evidence for this inventory. The independent binary has yet to be produced.
 
 [GPL v3 text](https://www.gnu.org/licenses/gpl-3.0.en.html) · [CPython Android dependency recipe](https://github.com/python/cpython/blob/v3.14.8/Android/android.py) · [Chaquopy 17.2.0](https://github.com/chaquo/chaquopy/tree/17.2.0)
+
+## Supplemental attribution and source access · 2026-12-31
+
+The mimalloc license remains intact. CPython 3.14.8 also carries this header
+in Objects/mimalloc/prim/unix/prim.c (modified by the Chaquopy mimalloc.patch):
+
+    Copyright (c) 2018-2023, Microsoft Research, Daan Leijen
+
+See MIMALLOC-2.1.2-LICENSE.txt for MIT terms. The upstream patch is listed in
+SOURCE-INDEX.md §6. The seven KaRaMeL header notices are reproduced in
+KARAMEL-KRMLLIB-NOTICE.txt without electing one set of terms.
+
+The unmodified certifi trust bundle is available as certifi/cacert.pem in
+[certifi 2026.10.23 source](https://github.com/Fabiotrindade89/nova-ai-android/releases/download/v1.1.3-source/certifi-2026.10.23.tar.gz).
+SHA-256 of archive a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd.
+See CERTIFI-2026.10.23.txt and https://www.mozilla.org/MPL/2.0/.
+This source link covers that component only.
+
+Android NDK r27c links compiler-rt builtins and libunwind into libnova_local.so.
+See LLVM-COMPILER-RT.txt for the upstream LLVM terms including exceptions,
+and NDK-r27c-NOTICE and NDK-r27c-NOTICE.toolchain for the NDK notices.
+The source supplement is docs/distribution/sources/compiler-rt.tar.gz in
+the accompanying source tree. It is separate from the historical release.
